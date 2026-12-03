@@ -1,0 +1,64 @@
+<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 360 755" width="360" height="755" role="img" aria-labelledby="diagram-title" xmlns="http://www.w3.org/2000/svg">
+<title id="diagram-title">Proposed ProcureFlow AI architecture</title>
+<rect width="360" height="755" rx="12" fill="#f8fafc"/>
+<rect x="65" y="8" width="230" height="42" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"/>
+<text x="180" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Employee purchase request</text>
+<text x="180" y="40" text-anchor="middle" font-size="10" fill="currentColor">Streamlit / REST API</text>
+<path d="M180 50 V70" stroke="currentColor" opacity=".6"/>
+<path d="M176 64 L180 70 L184 64" stroke="currentColor" fill="none"/>
+<rect x="65" y="71" width="230" height="42" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"/>
+<text x="180" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">FastAPI + OAuth 2.0</text>
+<text x="180" y="103" text-anchor="middle" font-size="10" fill="currentColor">Authentication &amp; authorization</text>
+<path d="M180 113 V133" stroke="currentColor" opacity=".6"/>
+<rect x="45" y="134" width="270" height="54" rx="7" fill="#8b5cf6" fill-opacity=".12" stroke="#8b5cf6"/>
+<text x="180" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">LangGraph workflow orchestrator</text>
+<text x="180" y="169" text-anchor="middle" font-size="10" fill="currentColor">State · Nodes · Edges · Routing</text>
+<text x="180" y="181" text-anchor="middle" font-size="9" fill="currentColor">Checkpointing and recovery</text>
+<path d="M180 188 V207 H59 V224 M180 207 H301 V224 M180 207 V224" stroke="currentColor" opacity=".6" fill="none"/>
+<rect x="4" y="225" width="110" height="68" rx="6" fill="#0d9488" fill-opacity=".10" stroke="#0d9488"/>
+<text x="59" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">RAG agent</text>
+<text x="59" y="260" text-anchor="middle" font-size="10" fill="currentColor">Policy search</text>
+<text x="59" y="275" text-anchor="middle" font-size="10" fill="currentColor">ChromaDB</text>
+<rect x="125" y="225" width="110" height="68" rx="6" fill="#2563eb" fill-opacity=".10" stroke="#2563eb"/>
+<text x="180" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MCP tools</text>
+<text x="180" y="260" text-anchor="middle" font-size="10" fill="currentColor">Supplier &amp; budget</text>
+<text x="180" y="275" text-anchor="middle" font-size="10" fill="currentColor">Enterprise APIs</text>
+<rect x="246" y="225" width="110" height="68" rx="6" fill="#d97706" fill-opacity=".10" stroke="#d97706"/>
+<text x="301" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Knowledge graph</text>
+<text x="301" y="260" text-anchor="middle" font-size="10" fill="currentColor">OWL / RDF</text>
+<text x="301" y="275" text-anchor="middle" font-size="10" fill="currentColor">SPARQL</text>
+<path d="M59 293 V311 H180 M301 293 V311 H180 M180 293 V328" stroke="currentColor" opacity=".6" fill="none"/>
+<rect x="65" y="329" width="230" height="42" rx="7" fill="#8b5cf6" fill-opacity=".12" stroke="#8b5cf6"/>
+<text x="180" y="347" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Compliance validation node</text>
+<text x="180" y="362" text-anchor="middle" font-size="10" fill="currentColor">Rules + evidence + policy checks</text>
+<path d="M180 371 V390" stroke="currentColor" opacity=".6"/>
+<path d="M180 390 L260 420 L180 450 L100 420 Z" fill="#d97706" fill-opacity=".10" stroke="#d97706"/>
+<text x="180" y="417" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Compliant?</text>
+<text x="180" y="430" text-anchor="middle" font-size="9" fill="currentColor">Decision routing</text>
+<path d="M100 420 H45 V465" stroke="#dc2626" fill="none"/>
+<text x="64" y="413" font-size="10" fill="#dc2626">No</text>
+<rect x="4" y="466" width="102" height="48" rx="6" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"/>
+<text x="55" y="485" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Reject / escalate</text>
+<text x="55" y="500" text-anchor="middle" font-size="9" fill="currentColor">Explain reason</text>
+<path d="M180 450 V466" stroke="#16a34a" fill="none"/>
+<text x="191" y="461" font-size="10" fill="#16a34a">Yes</text>
+<rect x="122" y="467" width="222" height="47" rx="6" fill="#d97706" fill-opacity=".10" stroke="#d97706"/>
+<text x="233" y="485" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Human approval gate</text>
+<text x="233" y="500" text-anchor="middle" font-size="10" fill="currentColor">Authorized approver decision</text>
+<path d="M147 514 V546 H55" stroke="#dc2626" fill="none"/>
+<text x="84" y="539" font-size="9" fill="#b91c1c">Rejected</text>
+<path d="M233 514 V534" stroke="currentColor" opacity=".6"/>
+<text x="243" y="529" font-size="9" fill="currentColor">Approved</text>
+<rect x="122" y="535" width="222" height="43" rx="6" fill="#2563eb" fill-opacity=".10" stroke="#2563eb"/>
+<text x="233" y="553" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">MCP execution tools</text>
+<text x="233" y="568" text-anchor="middle" font-size="10" fill="currentColor">Create simulated purchase order</text>
+<path d="M55 514 V594 H180 M233 578 V594 H180 V611" stroke="currentColor" opacity=".6" fill="none"/>
+<rect x="65" y="612" width="230" height="43" rx="6" fill="#0d9488" fill-opacity=".10" stroke="#0d9488"/>
+<text x="180" y="630" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Final response + audit logs</text>
+<text x="180" y="645" text-anchor="middle" font-size="10" fill="currentColor">PostgreSQL + execution traces</text>
+<path d="M180 655 V674" stroke="currentColor" stroke-dasharray="4 3" opacity=".6"/>
+<rect x="30" y="675" width="300" height="65" rx="7" stroke="#64748b" stroke-dasharray="5 3" fill="#64748b" fill-opacity=".07"/>
+<text x="180" y="694" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Offline evaluation &amp; regression harness</text>
+<text x="180" y="710" text-anchor="middle" font-size="10" fill="currentColor">Golden datasets · LangSmith · Pytest</text>
+<text x="180" y="725" text-anchor="middle" font-size="10" fill="currentColor">GitHub Actions · Quality gates · Reports</text>
+</svg>
