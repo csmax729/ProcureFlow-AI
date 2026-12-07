@@ -1,0 +1,305 @@
+{
+  "realm": "procureflow",
+  "displayName": "ProcureFlow AI",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "procurement-requester"
+      },
+      {
+        "name": "procurement-approver"
+      },
+      {
+        "name": "procurement-auditor"
+      }
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "profile",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "username",
+            "claim.name": "preferred_username",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "requests:read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "requests:submit",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "requests:approve",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "supplier:read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "finance:read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "policy:read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "procurement:read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "ontology:read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "procureflow-ui",
+      "name": "ProcureFlow Device Client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "attributes": {
+        "oauth2.device.authorization.grant.enabled": "true"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "requests:read"
+      ],
+      "optionalClientScopes": [
+        "requests:submit",
+        "requests:approve"
+      ],
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "procureflow-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "procureflow-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "procureflow-agent",
+      "name": "ProcureFlow MCP Agent",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${PROCUREFLOW_MCP_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "supplier:read",
+        "finance:read",
+        "policy:read",
+        "procurement:read",
+        "ontology:read"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "procureflow-mcp audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "procureflow-mcp",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "scopeMappings": [
+    {
+      "client": "procureflow-ui",
+      "roles": [
+        "procurement-requester",
+        "procurement-approver",
+        "procurement-auditor"
+      ]
+    },
+    {
+      "clientScope": "requests:submit",
+      "roles": [
+        "procurement-requester"
+      ]
+    },
+    {
+      "clientScope": "requests:approve",
+      "roles": [
+        "procurement-approver"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "employee-demo",
+      "firstName": "Demo",
+      "lastName": "Employee",
+      "enabled": true,
+      "email": "employee-demo@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "procurement-requester"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${PROCUREFLOW_DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "finance-director",
+      "firstName": "Finance",
+      "lastName": "Director",
+      "enabled": true,
+      "email": "finance-director@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "procurement-approver"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${PROCUREFLOW_DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "engineering-manager",
+      "firstName": "Engineering",
+      "lastName": "Manager",
+      "enabled": true,
+      "email": "engineering-manager@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "procurement-approver"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${PROCUREFLOW_DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "operations-manager",
+      "firstName": "Operations",
+      "lastName": "Manager",
+      "enabled": true,
+      "email": "operations-manager@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "procurement-approver"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${PROCUREFLOW_DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "auditor-demo",
+      "firstName": "Demo",
+      "lastName": "Auditor",
+      "enabled": true,
+      "email": "auditor-demo@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "procurement-auditor"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${PROCUREFLOW_DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

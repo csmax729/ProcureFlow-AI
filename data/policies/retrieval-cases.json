@@ -1,0 +1,21 @@
+{
+  "version": "policy-retrieval-v1",
+  "cases": [
+    {"id": "dev-01", "split": "dev", "query": "Can I purchase from an unapproved supplier?", "source_ids": ["supplier-eligibility"]},
+    {"id": "dev-02", "split": "dev", "query": "What if the purchase costs more than the department budget?", "source_ids": ["budget-availability"]},
+    {"id": "dev-03", "split": "dev", "query": "Who approves a high-value purchase at or above ₹5,00,000?", "source_ids": ["approval-routing"]},
+    {"id": "dev-04", "split": "dev", "query": "Can retrying the order debit the account twice?", "source_ids": ["order-execution"]},
+    {"id": "dev-05", "split": "dev", "query": "Which required request fields do we ask the requester to clarify?", "source_ids": ["intake-clarification"]},
+    {"id": "dev-06", "split": "dev", "query": "What to do about an expired authentication token?", "source_ids": ["identity-and-access"]},
+    {"id": "dev-07", "split": "dev", "query": "Which timestamps and actors are captured for audit reporting?", "source_ids": ["audit-evidence"]},
+    {"id": "dev-08", "split": "dev", "query": "How to handle finance lookup timeouts and how many retries are permitted?", "source_ids": ["dependency-failures"]},
+    {"id": "held-01", "split": "held-out", "query": "The vendor has no entry in our directory. Do we send it to onboarding?", "source_ids": ["supplier-eligibility"]},
+    {"id": "held-02", "split": "held-out", "query": "Can two approved purchases each consume the same available balance?", "source_ids": ["budget-availability", "order-execution"]},
+    {"id": "held-03", "split": "held-out", "query": "The department manager submitted a request and would approve their own purchase.", "source_ids": ["approval-routing"]},
+    {"id": "held-04", "split": "held-out", "query": "A client sends a different request payload with an old request identifier.", "source_ids": ["order-execution"]},
+    {"id": "held-05", "split": "held-out", "query": "Which passage and source revision should the explanation attribute?", "source_ids": ["audit-evidence"]},
+    {"id": "held-06", "split": "held-out", "query": "The employee gave the quantity and total but no unit price.", "source_ids": ["intake-clarification"]},
+    {"id": "held-07", "split": "held-out", "query": "What must match the expected token issuer and audience?", "source_ids": ["identity-and-access"]},
+    {"id": "held-08", "split": "held-out", "query": "The supplier service returns a payload that fails validation.", "source_ids": ["dependency-failures"]}
+  ]
+}

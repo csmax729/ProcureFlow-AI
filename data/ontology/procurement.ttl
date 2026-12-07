@@ -1,0 +1,22 @@
+@prefix pf: <https://example.org/procureflow#> .
+@prefix demo: <https://example.org/procureflow/demo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+demo:engineering a pf:Department ; pf:handle "engineering" ;
+    rdfs:label "Engineering" ; pf:hasApprover demo:engineering-manager .
+demo:operations a pf:Department ; pf:handle "operations" ;
+    rdfs:label "Operations" ; pf:hasApprover demo:operations-manager .
+
+demo:engineering-manager a pf:Employee ; pf:handle "engineering-manager" ;
+    pf:belongsTo demo:engineering .
+demo:operations-manager a pf:Employee ; pf:handle "operations-manager" ;
+    pf:belongsTo demo:operations .
+demo:employee-demo a pf:Employee ; pf:handle "employee-demo" ;
+    pf:belongsTo demo:engineering .
+
+demo:dell a pf:Supplier ; pf:handle "dell" .
+demo:independent-approval a pf:Policy ; pf:handle "approval" .
+
+demo:laptop-request a pf:PurchaseRequest ; pf:handle "engineering-laptops" ;
+    pf:submittedBy demo:employee-demo ; pf:usesSupplier demo:dell ;
+    pf:governedBy demo:independent-approval .

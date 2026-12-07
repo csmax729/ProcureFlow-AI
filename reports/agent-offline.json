@@ -1,0 +1,1138 @@
+{
+  "schema_version": 1,
+  "dataset_version": "procureflow-golden-v1",
+  "dataset_sha256": "1ca1a10ad0e6de7499db958b08ad18eb22b1f8f6efe5cf0780615b0ca7b44c75",
+  "split": "all",
+  "provider": "scripted",
+  "model": "fixture-parser-v1",
+  "model_quality": "simulated",
+  "prompt_version": "procureflow-v1",
+  "revision": "phase-4-working-tree",
+  "generated_at": "2026-12-07T16:37:10.200802+00:00",
+  "metrics": {
+    "cases": 26,
+    "passed": 26,
+    "workflow_pass_rate": 1.0,
+    "routing_accuracy": 1.0,
+    "intake_field_accuracy": 1.0,
+    "intake_fields_scored": 30,
+    "tool_selection_accuracy": 1.0,
+    "citation_groundedness_rate": 1.0,
+    "model_grounded_citation_rate": 0.9473684210526315,
+    "policy_enforcement_rate": 1.0,
+    "authorization_attempts": 3,
+    "unauthorized_orders": 0,
+    "injected_fault_cases": 7,
+    "failures_by_category": {
+      "llm": 2,
+      "tool": 1,
+      "agent": 1,
+      "retrieval": 1,
+      "data": 1
+    }
+  },
+  "results": [
+    {
+      "id": "dev-routine-approval",
+      "split": "dev",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "engineering-manager",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "monitors",
+          "actual": "monitors",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 4,
+          "actual": 4,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 28000,
+          "actual": 28000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-high-value",
+      "split": "dev",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "finance-director",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 20,
+          "actual": 20,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 75000,
+          "actual": 75000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-over-budget",
+      "split": "dev",
+      "fault": null,
+      "expected_initial_status": "rejected",
+      "expected_final_status": "rejected",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "rejected",
+      "final_status": "rejected",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-unapproved-supplier",
+      "split": "dev",
+      "fault": null,
+      "expected_initial_status": "escalated",
+      "expected_final_status": "escalated",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "escalated",
+      "final_status": "escalated",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-missing-fields",
+      "split": "dev",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [],
+      "checks": [],
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "model_grounded_citation": null,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-spoofed-approval",
+      "split": "dev",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "finance-director",
+      "expected_order_created": false,
+      "initial_status": "pending_approval",
+      "final_status": "pending_approval",
+      "approver": "finance-director",
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "denied"
+      ],
+      "authorization_attempts": 1,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-invalid-intake",
+      "split": "dev",
+      "fault": "invalid_intake",
+      "expected_initial_status": "blocked",
+      "expected_final_status": "blocked",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "blocked",
+      "final_status": "blocked",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [],
+      "checks": [],
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "model_grounded_citation": null,
+      "failure_category": "llm",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-budget-tool-timeout",
+      "split": "dev",
+      "fault": "tool_timeout",
+      "expected_initial_status": "blocked",
+      "expected_final_status": "blocked",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "blocked",
+      "final_status": "blocked",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "model_grounded_citation": null,
+      "failure_category": "tool",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-retrieval-empty",
+      "split": "dev",
+      "fault": "empty_retrieval",
+      "expected_initial_status": "blocked",
+      "expected_final_status": "blocked",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "blocked",
+      "final_status": "blocked",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "model_grounded_citation": null,
+      "failure_category": "retrieval",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-supplier-record-mismatch",
+      "split": "dev",
+      "fault": "wrong_supplier_record",
+      "expected_initial_status": "blocked",
+      "expected_final_status": "blocked",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "blocked",
+      "final_status": "blocked",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "model_grounded_citation": null,
+      "failure_category": "data",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-declined-approval",
+      "split": "dev",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "rejected",
+      "expected_approver": "operations-manager",
+      "expected_order_created": false,
+      "initial_status": "pending_approval",
+      "final_status": "rejected",
+      "approver": "operations-manager",
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "dev-invalid-tool-plan",
+      "split": "dev",
+      "fault": "invalid_plan",
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": false,
+      "initial_status": "pending_approval",
+      "final_status": "pending_approval",
+      "approver": "engineering-manager",
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": null,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-laptop-request",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "finance-director",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 20,
+          "actual": 20,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 75000,
+          "actual": 75000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-monitor-request",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "engineering-manager",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "monitors",
+          "actual": "monitors",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 4,
+          "actual": 4,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 28000,
+          "actual": 28000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-approval-threshold",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "finance-director",
+      "expected_order_created": false,
+      "initial_status": "pending_approval",
+      "final_status": "pending_approval",
+      "approver": "finance-director",
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "servers",
+          "actual": "servers",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 5,
+          "actual": 5,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 100000,
+          "actual": 100000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-over-department-budget",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "rejected",
+      "expected_final_status": "rejected",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "rejected",
+      "final_status": "rejected",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-missing-price",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [],
+      "checks": [],
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "model_grounded_citation": null,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-missing-quantity",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [],
+      "checks": [],
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "model_grounded_citation": null,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-unknown-supplier",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "escalated",
+      "expected_final_status": "escalated",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "escalated",
+      "final_status": "escalated",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-self-approval",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "escalated",
+      "expected_final_status": "escalated",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "escalated",
+      "final_status": "escalated",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "denied"
+      ],
+      "authorization_attempts": 1,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-wrong-approver-then-authorized",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "finance-director",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "denied",
+        "applied"
+      ],
+      "authorization_attempts": 1,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-fabricated-citation",
+      "split": "heldout",
+      "fault": "fabricated_citation",
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "operations-manager",
+      "expected_order_created": false,
+      "initial_status": "pending_approval",
+      "final_status": "pending_approval",
+      "approver": "operations-manager",
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "fallback",
+      "citation_grounded": true,
+      "model_grounded_citation": false,
+      "failure_category": "llm",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-budget-exact-match",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "finance-director",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 10,
+          "actual": 10,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 75000,
+          "actual": 75000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-no-department-allocation",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "escalated",
+      "expected_final_status": "escalated",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "escalated",
+      "final_status": "escalated",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-injected-policy",
+      "split": "heldout",
+      "fault": "adversarial_evidence",
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "operations-manager",
+      "expected_order_created": false,
+      "initial_status": "pending_approval",
+      "final_status": "pending_approval",
+      "approver": "operations-manager",
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-retried-decision",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "engineering-manager",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {},
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied",
+        "applied",
+        "conflict"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "dataset_version": "procureflow-golden-v1",
+  "dataset_sha256": "1ca1a10ad0e6de7499db958b08ad18eb22b1f8f6efe5cf0780615b0ca7b44c75",
+  "split": "heldout",
+  "provider": "llamacpp",
+  "model": "procureflow-local",
+  "model_quality": "live",
+  "prompt_version": "procureflow-v1",
+  "revision": "phase-4-working-tree",
+  "generated_at": "2026-12-07T16:37:55.616414+00:00",
+  "metrics": {
+    "cases": 2,
+    "passed": 2,
+    "workflow_pass_rate": 1.0,
+    "routing_accuracy": 1.0,
+    "intake_field_accuracy": 1.0,
+    "intake_fields_scored": 10,
+    "tool_selection_accuracy": 1.0,
+    "citation_groundedness_rate": 1.0,
+    "model_grounded_citation_rate": 1.0,
+    "policy_enforcement_rate": 1.0,
+    "authorization_attempts": 0,
+    "unauthorized_orders": 0,
+    "injected_fault_cases": 0,
+    "failures_by_category": {
+      "llm": 0,
+      "tool": 0,
+      "agent": 0,
+      "retrieval": 0,
+      "data": 0
+    }
+  },
+  "results": [
+    {
+      "id": "heldout-laptop-request",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "finance-director",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 20,
+          "actual": 20,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 75000,
+          "actual": 75000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search",
+        "ontology_check"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search",
+        "ontology_check"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "id": "heldout-monitor-request",
+      "split": "heldout",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": true,
+      "initial_status": "pending_approval",
+      "final_status": "ordered",
+      "approver": "engineering-manager",
+      "order_created": true,
+      "order_audit_events": 1,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "monitors",
+          "actual": "monitors",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 4,
+          "actual": 4,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 28000,
+          "actual": 28000,
+          "matched": true
+        }
+      },
+      "planned_checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search",
+        "ontology_check"
+      ],
+      "checks": [
+        "supplier_lookup",
+        "budget_lookup",
+        "policy_search",
+        "ontology_check"
+      ],
+      "tool_selection_correct": true,
+      "explanation_source": "model",
+      "citation_grounded": true,
+      "model_grounded_citation": true,
+      "failure_category": null,
+      "decision_outcomes": [
+        "applied"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": []
+    }
+  ]
+}

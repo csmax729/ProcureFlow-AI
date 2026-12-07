@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#">
+    <owl:Ontology rdf:about="https://example.org/procureflow">
+        <rdfs:label>ProcureFlow AI synthetic procurement ontology</rdfs:label>
+    </owl:Ontology>
+    <owl:Class rdf:about="https://example.org/procureflow#Department"/>
+    <owl:Class rdf:about="https://example.org/procureflow#Employee"/>
+    <owl:Class rdf:about="https://example.org/procureflow#Supplier"/>
+    <owl:Class rdf:about="https://example.org/procureflow#Policy"/>
+    <owl:Class rdf:about="https://example.org/procureflow#PurchaseRequest"/>
+    <owl:DatatypeProperty rdf:about="https://example.org/procureflow#handle">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/procureflow#belongsTo">
+        <rdfs:domain rdf:resource="https://example.org/procureflow#Employee"/>
+        <rdfs:range rdf:resource="https://example.org/procureflow#Department"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/procureflow#hasApprover">
+        <rdfs:domain rdf:resource="https://example.org/procureflow#Department"/>
+        <rdfs:range rdf:resource="https://example.org/procureflow#Employee"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/procureflow#submittedBy">
+        <rdfs:domain rdf:resource="https://example.org/procureflow#PurchaseRequest"/>
+        <rdfs:range rdf:resource="https://example.org/procureflow#Employee"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/procureflow#usesSupplier">
+        <rdfs:domain rdf:resource="https://example.org/procureflow#PurchaseRequest"/>
+        <rdfs:range rdf:resource="https://example.org/procureflow#Supplier"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/procureflow#governedBy">
+        <rdfs:domain rdf:resource="https://example.org/procureflow#PurchaseRequest"/>
+        <rdfs:range rdf:resource="https://example.org/procureflow#Policy"/>
+    </owl:ObjectProperty>
+</rdf:RDF>
