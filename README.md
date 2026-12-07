@@ -35,7 +35,7 @@ $token = uv run --locked python -m procureflow.device
 Set-Clipboard -Value $token
 ```
 
-5. Submit a natural-language request and copy its displayed request ID. Repeat device sign-in as `finance-director` for the ₹15,00,000 example, or `engineering-manager` for a smaller Engineering request. Load the pending request as that user and record a decision. Inspect its outcome, citations, and audit events. [Walkthrough and examples](docs/playbook.md)
+5. Submit a natural-language request and copy its displayed request ID. Repeat device sign-in as `finance-director` for the ₹15,00,000 example, or `engineering-manager` for a smaller Engineering request. Use a private browser window for the second sign-in so you can select the approver account. Load the pending request as that user and record a decision. Inspect its outcome, citations, and audit events. [Walkthrough and examples](docs/playbook.md)
 
 Run `docker compose down` to stop the services. PostgreSQL and Keycloak data persist in their named volumes.
 

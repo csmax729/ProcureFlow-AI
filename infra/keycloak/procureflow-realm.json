@@ -21,6 +21,24 @@
   },
   "clientScopes": [
     {
+      "name": "basic",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "subject",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-sub-mapper",
+          "config": {
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
       "name": "profile",
       "protocol": "openid-connect",
       "attributes": {
@@ -122,6 +140,7 @@
         "oauth2.device.authorization.grant.enabled": "true"
       },
       "defaultClientScopes": [
+        "basic",
         "profile",
         "requests:read"
       ],
@@ -167,6 +186,7 @@
       "serviceAccountsEnabled": true,
       "fullScopeAllowed": false,
       "defaultClientScopes": [
+        "basic",
         "supplier:read",
         "finance:read",
         "policy:read",
