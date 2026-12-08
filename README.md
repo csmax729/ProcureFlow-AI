@@ -9,6 +9,8 @@ A request for 20 Dell laptops at ₹75,000 per laptop routes to the finance dire
 Use Python 3.11 or 3.12 and `uv` for the full platform. These commands run without a model service or database.
 
 ```powershell
+git clone --branch codex/agentic-platform https://github.com/csmax729/ProcureFlow-AI.git
+Set-Location ProcureFlow-AI
 uv sync --locked
 uv run --locked python -m procureflow demo
 uv run --locked python -m procureflow evaluate
@@ -37,6 +39,8 @@ Set-Clipboard -Value $token
 
 5. Submit a natural-language request and copy its displayed request ID. Repeat device sign-in as `finance-director` for the ₹15,00,000 example, or `engineering-manager` for a smaller Engineering request. Use a private browser window for the second sign-in so you can select the approver account. Load the pending request as that user and record a decision. Inspect its outcome, citations, and audit events. [Walkthrough and examples](docs/playbook.md)
 
+The reproducible smoke script uses `employee-demo` and `engineering-manager`. It verifies a rejected request, tool and policy evidence, restart, approval replay, and one ₹1,00,000 debit. [Demonstration command](docs/playbook.md#exercise-the-authenticated-workflow) · [Measured demonstration](reports/authenticated-demo.json)
+
 Run `docker compose down` to stop the services. PostgreSQL and Keycloak data persist in their named volumes.
 
 | API route | Purpose |
@@ -50,19 +54,22 @@ Run `docker compose down` to stop the services. PostgreSQL and Keycloak data per
 ## Run an evaluation
 
 ```powershell
-uv run --locked python -m procureflow.benchmarks --split all --provider scripted --output reports/agent-offline.json
-uv run --locked python -m procureflow.evidence compare --split dev --output reports/retrieval-dev.json
-uv run --locked python -m procureflow.evidence compare --split held-out --output reports/retrieval-held-out.json
+uv run --locked python -m procureflow.benchmarks --dataset data/golden/procurement-v2 --split all --provider scripted --baseline reports/agent-v2-baseline.json --fail-on-regression --min-workflow-pass-rate 1
+uv run --locked python -m procureflow.evidence compare --split dev --baseline reports/retrieval-neural-dev.json --fail-on-regression
 ```
 
-Streamlit reads the generated reports in its evaluation view. The scripted offline benchmark passed 26 of 26 cases and recovered all 30 labeled extraction fields, with zero orders from three unauthorized approval attempts. Those results measure workflow behavior with a simulated model. [Offline workflow report](reports/agent-offline.json)
+Streamlit presents scripted, live, retrieval, and integration results from the run reports. The scripted run passed 68 cases across equally sized development and held-out splits. It matched all 330 labeled extraction fields and recorded zero orders across six unauthorized attempts. [Scripted workflow report](reports/agent-v2-baseline.json) · [Regression replay](reports/agent-v2-regression.json)
 
-A separate local llama.cpp benchmark with Qwen2.5 1.5B Instruct Q4_K_M passed two held-out purchase cases, extracted all 10 labeled fields, and recorded model-generated explanations with valid citations in both. The sample covers one standard purchase and one high-value purchase. [Live model sample](reports/agent-live-sample.json)
+On the same 24 held-out live cases, Qwen2.5 1.5B passed 13 and matched 107 of 120 extraction fields. Qwen2.5 0.5B passed 3 and matched 85 of 120. The comparison captures field errors, missing evidence, stage coverage, and latency. [Measured model comparison](reports/agent-live-model-comparison.md) · [Live reproduction](docs/evaluation.md#run-the-live-model-comparison)
 
-The included retrieval reports cover eight development queries, eight held-out queries, and sixteen configurations. Held-out Recall@5 ranged from 81.25% to 100% and MRR@5 from 0.8125 to 0.9375. The comparison uses word and character-trigram TF-IDF embeddings, exact cosine scoring, and optional MMR. [Development retrieval report](reports/retrieval-dev.json) · [Held-out retrieval report](reports/retrieval-held-out.json) · [Implementation audit](docs/implementation-audit.md)
+The CPU retrieval study measured 32 configurations on each 24-query split, using both lexical baselines and the pinned MiniLM and BGE-small models. The development-selected configuration achieved 0.8095 Recall@5 and 0.8203 nDCG@5 on held-out queries. Every tested configuration returned passages for all three irrelevant held-out queries. [Neural setup and methodology](docs/retrieval.md) · [Held-out measurements](reports/retrieval-neural-held-out.md)
+
+![Streamlit dashboard displaying the measured held-out retrieval results](docs/assets/retrieval-dashboard.jpg)
 
 ## Explore the implementation
 
 - Follow the state transitions, storage boundaries, and approval decision. [Architecture](docs/architecture.md)
 - Walk through the demo and use the task map to study the code. [Playbook](docs/playbook.md)
 - Review design trade-offs for authorization, knowledge, and model reproducibility. [Architecture decisions](docs/adr)
+- Inspect the evidence, limitations, and release status. [Implementation audit](docs/implementation-audit.md) · [Security design](docs/security.md) · [Release notes](docs/release-notes.md)
+- Prepare to explain each design decision and measured takeaway. [Interview guide](docs/interview.md) · [Verified résumé bullets](docs/resume.md)

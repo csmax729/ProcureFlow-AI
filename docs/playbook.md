@@ -92,6 +92,15 @@ uv run --locked python -m procureflow.benchmarks --split heldout --provider llam
 
 ## Exercise the authenticated workflow
 
+Use the scripted smoke test with a live CPU model and a disposable local Compose application. Reserve at least ₹1,00,000 in the synthetic Engineering budget. Sign in as `employee-demo` and then `engineering-manager` when prompted. The script exercises policy and ontology evidence, denies requester approval, rejects a ₹40,000 purchase, restarts API and MCP, and verifies replay and one ₹1,00,000 debit for the approved purchase.
+
+```powershell
+docker compose up --build --detach --wait
+uv run --locked python -m infra.demo --env-file .env --output reports/authenticated-demo.json
+```
+
+Include `--project <compose-project>` if you started the stack with a project name. Browse to `http://127.0.0.1:8501` and open **Evaluation** to inspect measured files. [Demonstration script](../infra/demo.py) · [API setup](../README.md#run-the-authenticated-demo)
+
 Start the platform and Streamlit, and complete device sign-in as `employee-demo`. Open a private browser session when switching users if the identity provider reuses the current user. [Setup and sign-in](../README.md#run-the-authenticated-demo)
 
 1. Submit `Purchase 20 laptops from Dell for Engineering at INR 75000 each.` In **Cited evidence**, identify which passages support the supplier, budget, and relationship checks. Copy the request ID and confirm the assigned reviewer is `finance-director`.

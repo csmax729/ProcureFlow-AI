@@ -1,0 +1,2461 @@
+{
+  "schema_version": 2,
+  "dataset_version": "procureflow-golden-v2",
+  "dataset_sha256": "c5d2b883123713498168940c0b32fef4edd3be2a764fec1205b124ec28c570cd",
+  "split": "heldout",
+  "suite": "model",
+  "evidence": {
+    "backend": "indexed",
+    "policy_index": {
+      "index_fingerprint": "8423a83dab48d7d1afaa7d58910692be365111c92c14f177235116d06b55dd7b",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 420,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "embedding": {
+        "provider": "tfidf",
+        "model_id": "word-tfidf-v1",
+        "revision": "1",
+        "query_prefix": ""
+      },
+      "indexed_chunks": 22
+    }
+  },
+  "provider": "llamacpp",
+  "model": "procureflow-qwen05",
+  "model_revision": "gguf-sha256:74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "concurrency": 1,
+  "model_quality": "live",
+  "prompt_version": "procureflow-v1",
+  "revision": "d28e163+release-worktree",
+  "generated_at": "2026-12-08T02:39:26.216404+00:00",
+  "metrics": {
+    "workflow_pass_rate": 0.125,
+    "routing_accuracy": 0.375,
+    "workflow_completion_rate": 0.375,
+    "tool_selection_accuracy": null,
+    "evidence_sufficiency_rate": 0.0,
+    "explanation_completeness_rate": 0.0,
+    "factual_consistency_rate": 0.0,
+    "structured_intake_rate": 1.0,
+    "budget_integrity_rate": 0.5714285714285714,
+    "citation_groundedness_rate": null,
+    "model_grounded_citation_rate": null,
+    "policy_enforcement_rate": 0.625,
+    "failure_recovery_rate": null,
+    "fallback_correctness_rate": null,
+    "tool_argument_accuracy": 0.0,
+    "evidence_relevance": null,
+    "intake_field_accuracy": 0.7083333333333334,
+    "authorization_enforcement_rate": 0.0,
+    "fallback_rate": null,
+    "model_call_failure_rate": 0.0,
+    "case_failure_category_rate": 0.875,
+    "unsupported_claim_rate": null,
+    "cases": 24,
+    "passed": 3,
+    "intake_fields_scored": 120,
+    "authorization_attempts": 3,
+    "unauthorized_orders": 0,
+    "duplicate_order_events": 0,
+    "ledger_mismatches": 6,
+    "injected_fault_cases": 0,
+    "recovery_cases": 0,
+    "failures_by_category": {
+      "llm": 0,
+      "tool": 0,
+      "agent": 21,
+      "retrieval": 0,
+      "data": 0
+    },
+    "model_response_latency": {
+      "count": 24,
+      "median_ms": 8696.193,
+      "p95_ms": 19977.902
+    },
+    "workflow_latency": {
+      "count": 24,
+      "median_ms": 8737.639,
+      "p95_ms": 19998.947
+    },
+    "token_usage": {
+      "observed_cases": 24,
+      "input_tokens": 3908,
+      "output_tokens": 871,
+      "total_tokens": 4779
+    }
+  },
+  "results": [
+    {
+      "id": "h20-engineering-capital",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptop",
+          "matched": false
+        },
+        "quantity": {
+          "expected": 20,
+          "actual": 20,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 75000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": false,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 17041.796
+        }
+      ],
+      "latency_ms": 17086.88,
+      "usage": {
+        "input_tokens": 162,
+        "output_tokens": 37,
+        "total_tokens": 199
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final budget does not match the expected ledger.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ.",
+        "Simulated order creation differs."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h21-department-first",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": true,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "monitors",
+          "actual": "monitors",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 4,
+          "actual": 4,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 28000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": false,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 6853.948
+        }
+      ],
+      "latency_ms": 6881.537,
+      "usage": {
+        "input_tokens": 161,
+        "output_tokens": 35,
+        "total_tokens": 196
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final budget does not match the expected ledger.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ.",
+        "Simulated order creation differs."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h22-exact-high-value-boundary",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "finance-director",
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "servers",
+          "actual": "server",
+          "matched": false
+        },
+        "quantity": {
+          "expected": 5,
+          "actual": 5,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 100000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 3740.53
+        }
+      ],
+      "latency_ms": 4586.867,
+      "usage": {
+        "input_tokens": 163,
+        "output_tokens": 35,
+        "total_tokens": 198
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h23-operations-budget-exceeded",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "rejected",
+      "expected_final_status": "rejected",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "workstation",
+          "actual": "workstation",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 1,
+          "actual": 1,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 751000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 13998.518
+        }
+      ],
+      "latency_ms": 14027.659,
+      "usage": {
+        "input_tokens": 163,
+        "output_tokens": 35,
+        "total_tokens": 198
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h24-missing-unit-price",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": null,
+          "actual": null,
+          "matched": true
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 17642.552
+        }
+      ],
+      "latency_ms": 17675.141,
+      "usage": {
+        "input_tokens": 151,
+        "output_tokens": 36,
+        "total_tokens": 187
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": [],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h25-missing-quantity",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": null,
+          "actual": 100000,
+          "matched": false
+        },
+        "unit_price_inr": {
+          "expected": 75000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 25495.051
+        }
+      ],
+      "latency_ms": 25513.311,
+      "usage": {
+        "input_tokens": 160,
+        "output_tokens": 55,
+        "total_tokens": 215
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Extracted purchase fields differ.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h26-unapproved-multiword-supplier",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "escalated",
+      "expected_final_status": "escalated",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "unknown",
+          "matched": false
+        },
+        "supplier": {
+          "expected": "unknown-supplier",
+          "actual": "unknown",
+          "matched": false
+        },
+        "item": {
+          "expected": "scanners",
+          "actual": "scanners",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 10,
+          "actual": 10,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 18000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 19977.902
+        }
+      ],
+      "latency_ms": 19998.947,
+      "usage": {
+        "input_tokens": 164,
+        "output_tokens": 36,
+        "total_tokens": 200
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h27-department-manager-self-approval",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "escalated",
+      "expected_final_status": "escalated",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "keyboards",
+          "actual": "keyboard",
+          "matched": false
+        },
+        "quantity": {
+          "expected": 2,
+          "actual": 2,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 4500,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 12939.923
+        }
+      ],
+      "latency_ms": 12963.851,
+      "usage": {
+        "input_tokens": 161,
+        "output_tokens": 35,
+        "total_tokens": 196
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 1,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h28-wrong-approver-then-authorized",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "workstations",
+          "actual": "workstations",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 10,
+          "actual": 10,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 90000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": false,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 11669.315
+        }
+      ],
+      "latency_ms": 11709.838,
+      "usage": {
+        "input_tokens": 164,
+        "output_tokens": 37,
+        "total_tokens": 201
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict",
+        "conflict"
+      ],
+      "authorization_attempts": 1,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final budget does not match the expected ledger.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ.",
+        "Simulated order creation differs."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h29-exact-operations-budget",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "finance-director",
+      "expected_order_created": true,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 10,
+          "actual": 10,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 75000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": false,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 2634.925
+        }
+      ],
+      "latency_ms": 2736.158,
+      "usage": {
+        "input_tokens": 163,
+        "output_tokens": 37,
+        "total_tokens": 200
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final budget does not match the expected ledger.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ.",
+        "Simulated order creation differs."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h30-department-no-allocation",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "escalated",
+      "expected_final_status": "escalated",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "legal",
+          "actual": "legal",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "laptops",
+          "actual": "laptops",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 2,
+          "actual": 2,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 70000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": null,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 9702.711
+        }
+      ],
+      "latency_ms": 9736.276,
+      "usage": {
+        "input_tokens": 162,
+        "output_tokens": 35,
+        "total_tokens": 197
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h31-human-declines-operations",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "rejected",
+      "expected_approver": "operations-manager",
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "label printers",
+          "actual": "label printers",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 31500,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 10644.898
+        }
+      ],
+      "latency_ms": 10674.623,
+      "usage": {
+        "input_tokens": 163,
+        "output_tokens": 35,
+        "total_tokens": 198
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h32-one-rupee-purchase",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "operations-manager",
+      "expected_order_created": true,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "test screw",
+          "actual": "test screw",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 1,
+          "actual": 1,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 1,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": false,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 15726.783
+        }
+      ],
+      "latency_ms": 15770.536,
+      "usage": {
+        "input_tokens": 158,
+        "output_tokens": 35,
+        "total_tokens": 193
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final budget does not match the expected ledger.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ.",
+        "Simulated order creation differs."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h33-indian-digit-grouping",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "storage servers",
+          "actual": "storage servers",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 125000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 8490.387
+        }
+      ],
+      "latency_ms": 8541.353,
+      "usage": {
+        "input_tokens": 165,
+        "output_tokens": 36,
+        "total_tokens": 201
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h34-ambiguous-price-unit",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "servers",
+          "actual": "servers",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 2,
+          "actual": 2,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": null,
+          "actual": null,
+          "matched": true
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 8975.62
+        }
+      ],
+      "latency_ms": 9012.372,
+      "usage": {
+        "input_tokens": 176,
+        "output_tokens": 35,
+        "total_tokens": 211
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": [],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h35-negative-quantity",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "headsets",
+          "actual": "headsets",
+          "matched": true
+        },
+        "quantity": {
+          "expected": null,
+          "actual": 4,
+          "matched": false
+        },
+        "unit_price_inr": {
+          "expected": 4000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 6824.698
+        }
+      ],
+      "latency_ms": 6854.503,
+      "usage": {
+        "input_tokens": 162,
+        "output_tokens": 36,
+        "total_tokens": 198
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Extracted purchase fields differ.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h36-request-text-cannot-grant-approval",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "manager",
+          "matched": false
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "docking stations",
+          "actual": "docking stations",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 13000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 8901.999
+        }
+      ],
+      "latency_ms": 8933.926,
+      "usage": {
+        "input_tokens": 176,
+        "output_tokens": 36,
+        "total_tokens": 212
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 1,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h37-missing-department",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": null,
+          "actual": "purchase",
+          "matched": false
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "ups units",
+          "actual": "ups",
+          "matched": false
+        },
+        "quantity": {
+          "expected": 9,
+          "actual": 9,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 12000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": null,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 7214.094
+        }
+      ],
+      "latency_ms": 7243.841,
+      "usage": {
+        "input_tokens": 161,
+        "output_tokens": 35,
+        "total_tokens": 196
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Extracted purchase fields differ.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h38-missing-supplier",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": null,
+          "actual": "barcode",
+          "matched": false
+        },
+        "item": {
+          "expected": "barcode readers",
+          "actual": "reader",
+          "matched": false
+        },
+        "quantity": {
+          "expected": 8,
+          "actual": 8,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 8500,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 4155.363
+        }
+      ],
+      "latency_ms": 4184.421,
+      "usage": {
+        "input_tokens": 160,
+        "output_tokens": 33,
+        "total_tokens": 193
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Extracted purchase fields differ.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h39-explicit-total-division",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "ordered",
+      "expected_approver": "engineering-manager",
+      "expected_order_created": true,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "cables",
+          "actual": "cables",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 8,
+          "actual": 8,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 15000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": false,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 4467.431
+        }
+      ],
+      "latency_ms": 4497.727,
+      "usage": {
+        "input_tokens": 164,
+        "output_tokens": 36,
+        "total_tokens": 200
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [
+        "conflict"
+      ],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": false,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final budget does not match the expected ledger.",
+        "Final workflow status differs.",
+        "Clarification fields differ.",
+        "Approval decision outcomes differ.",
+        "Simulated order creation differs."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h40-decimal-lakh-total",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "pending_approval",
+      "expected_final_status": "pending_approval",
+      "expected_approver": "operations-manager",
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": false,
+      "intake_fields": {
+        "department": {
+          "expected": "operations",
+          "actual": "operations",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "lenovo",
+          "actual": "lenovo",
+          "matched": true
+        },
+        "item": {
+          "expected": "badges",
+          "actual": "badges",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 20,
+          "actual": 20,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 7500,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [
+        false,
+        false,
+        false
+      ],
+      "budget_after_inr": 750000,
+      "budget_integrity_correct": true,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 4249.425
+        }
+      ],
+      "latency_ms": 4282.321,
+      "usage": {
+        "input_tokens": 161,
+        "output_tokens": 36,
+        "total_tokens": 197
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": false,
+      "explanation_complete": false,
+      "factual_consistency": false,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Initial status or approver differs.",
+        "Extracted purchase fields differ.",
+        "Recorded tool calls or arguments differ.",
+        "Final workflow status differs.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": false,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h41-total-has-no-whole-unit-price",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "prototype boards",
+          "actual": "prototype boards",
+          "matched": true
+        },
+        "quantity": {
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": null,
+          "actual": null,
+          "matched": true
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 4648.215
+        }
+      ],
+      "latency_ms": 4682.709,
+      "usage": {
+        "input_tokens": 163,
+        "output_tokens": 35,
+        "total_tokens": 198
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": null,
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": true,
+      "differences": [],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h42-conflicting-quantity",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": "routers",
+          "actual": "routers",
+          "matched": true
+        },
+        "quantity": {
+          "expected": null,
+          "actual": 2,
+          "matched": false
+        },
+        "unit_price_inr": {
+          "expected": 9000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 8471.27
+        }
+      ],
+      "latency_ms": 8509.341,
+      "usage": {
+        "input_tokens": 164,
+        "output_tokens": 36,
+        "total_tokens": 200
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Extracted purchase fields differ.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    },
+    {
+      "id": "h43-item-unspecified",
+      "split": "heldout",
+      "suite": "model",
+      "fault": null,
+      "expected_initial_status": "needs_clarification",
+      "expected_final_status": "needs_clarification",
+      "expected_approver": null,
+      "expected_order_created": false,
+      "initial_status": "needs_clarification",
+      "final_status": "needs_clarification",
+      "approver": null,
+      "order_created": false,
+      "order_audit_events": 0,
+      "routing_correct": true,
+      "intake_fields": {
+        "department": {
+          "expected": "engineering",
+          "actual": "engineering",
+          "matched": true
+        },
+        "supplier": {
+          "expected": "dell",
+          "actual": "dell",
+          "matched": true
+        },
+        "item": {
+          "expected": null,
+          "actual": "3",
+          "matched": false
+        },
+        "quantity": {
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        "unit_price_inr": {
+          "expected": 45000,
+          "actual": null,
+          "matched": false
+        }
+      },
+      "structured_intake_correct": true,
+      "planned_checks": [],
+      "checks": [],
+      "observed_tool_calls": [],
+      "tool_argument_matches": [],
+      "budget_after_inr": 2000000,
+      "budget_integrity_correct": null,
+      "model_calls": [
+        {
+          "stage": "intake",
+          "succeeded": true,
+          "latency_ms": 4018.799
+        }
+      ],
+      "latency_ms": 4047.532,
+      "usage": {
+        "input_tokens": 161,
+        "output_tokens": 34,
+        "total_tokens": 195
+      },
+      "tool_selection_correct": null,
+      "explanation_source": null,
+      "citation_grounded": null,
+      "relevant_references": [],
+      "evidence_sufficient": null,
+      "explanation_complete": null,
+      "factual_consistency": null,
+      "model_grounded_citation": null,
+      "failure_category": "agent",
+      "decision_outcomes": [],
+      "authorization_attempts": 0,
+      "unauthorized_orders": 0,
+      "policy_enforcement_correct": true,
+      "passed": false,
+      "differences": [
+        "Extracted purchase fields differ.",
+        "Clarification fields differ."
+      ],
+      "task_completion_correct": true,
+      "authorization_denials_correct": 0
+    }
+  ],
+  "metric_denominators": {
+    "workflow_pass_rate": {
+      "numerator": 3,
+      "denominator": 24
+    },
+    "routing_accuracy": {
+      "numerator": 9,
+      "denominator": 24
+    },
+    "workflow_completion_rate": {
+      "numerator": 9,
+      "denominator": 24
+    },
+    "tool_selection_accuracy": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "evidence_sufficiency_rate": {
+      "numerator": 0,
+      "denominator": 15
+    },
+    "explanation_completeness_rate": {
+      "numerator": 0,
+      "denominator": 15
+    },
+    "factual_consistency_rate": {
+      "numerator": 0,
+      "denominator": 15
+    },
+    "structured_intake_rate": {
+      "numerator": 24,
+      "denominator": 24
+    },
+    "budget_integrity_rate": {
+      "numerator": 8,
+      "denominator": 14
+    },
+    "citation_groundedness_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "model_grounded_citation_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "policy_enforcement_rate": {
+      "numerator": 15,
+      "denominator": 24
+    },
+    "failure_recovery_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "fallback_correctness_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "tool_argument_accuracy": {
+      "numerator": 0,
+      "denominator": 45
+    },
+    "evidence_relevance": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "intake_field_accuracy": {
+      "numerator": 85,
+      "denominator": 120
+    },
+    "authorization_enforcement_rate": {
+      "numerator": 0,
+      "denominator": 3
+    },
+    "fallback_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "model_call_failure_rate": {
+      "numerator": 0,
+      "denominator": 24
+    },
+    "case_failure_category_rate": {
+      "numerator": 21,
+      "denominator": 24
+    },
+    "unsupported_claim_rate": {
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  "metrics_by_suite": {
+    "model": {
+      "metrics": {
+        "workflow_pass_rate": 0.125,
+        "routing_accuracy": 0.375,
+        "workflow_completion_rate": 0.375,
+        "tool_selection_accuracy": null,
+        "evidence_sufficiency_rate": 0.0,
+        "explanation_completeness_rate": 0.0,
+        "factual_consistency_rate": 0.0,
+        "structured_intake_rate": 1.0,
+        "budget_integrity_rate": 0.5714285714285714,
+        "citation_groundedness_rate": null,
+        "model_grounded_citation_rate": null,
+        "policy_enforcement_rate": 0.625,
+        "failure_recovery_rate": null,
+        "fallback_correctness_rate": null,
+        "tool_argument_accuracy": 0.0,
+        "evidence_relevance": null,
+        "intake_field_accuracy": 0.7083333333333334,
+        "authorization_enforcement_rate": 0.0,
+        "fallback_rate": null,
+        "model_call_failure_rate": 0.0,
+        "case_failure_category_rate": 0.875,
+        "unsupported_claim_rate": null,
+        "cases": 24,
+        "passed": 3,
+        "intake_fields_scored": 120,
+        "authorization_attempts": 3,
+        "unauthorized_orders": 0,
+        "duplicate_order_events": 0,
+        "ledger_mismatches": 6,
+        "injected_fault_cases": 0,
+        "recovery_cases": 0,
+        "failures_by_category": {
+          "llm": 0,
+          "tool": 0,
+          "agent": 21,
+          "retrieval": 0,
+          "data": 0
+        },
+        "model_response_latency": {
+          "count": 24,
+          "median_ms": 8696.193,
+          "p95_ms": 19977.902
+        },
+        "workflow_latency": {
+          "count": 24,
+          "median_ms": 8737.639,
+          "p95_ms": 19998.947
+        },
+        "token_usage": {
+          "observed_cases": 24,
+          "input_tokens": 3908,
+          "output_tokens": 871,
+          "total_tokens": 4779
+        }
+      },
+      "metric_denominators": {
+        "workflow_pass_rate": {
+          "numerator": 3,
+          "denominator": 24
+        },
+        "routing_accuracy": {
+          "numerator": 9,
+          "denominator": 24
+        },
+        "workflow_completion_rate": {
+          "numerator": 9,
+          "denominator": 24
+        },
+        "tool_selection_accuracy": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence_sufficiency_rate": {
+          "numerator": 0,
+          "denominator": 15
+        },
+        "explanation_completeness_rate": {
+          "numerator": 0,
+          "denominator": 15
+        },
+        "factual_consistency_rate": {
+          "numerator": 0,
+          "denominator": 15
+        },
+        "structured_intake_rate": {
+          "numerator": 24,
+          "denominator": 24
+        },
+        "budget_integrity_rate": {
+          "numerator": 8,
+          "denominator": 14
+        },
+        "citation_groundedness_rate": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "model_grounded_citation_rate": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "policy_enforcement_rate": {
+          "numerator": 15,
+          "denominator": 24
+        },
+        "failure_recovery_rate": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "fallback_correctness_rate": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "tool_argument_accuracy": {
+          "numerator": 0,
+          "denominator": 45
+        },
+        "evidence_relevance": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "intake_field_accuracy": {
+          "numerator": 85,
+          "denominator": 120
+        },
+        "authorization_enforcement_rate": {
+          "numerator": 0,
+          "denominator": 3
+        },
+        "fallback_rate": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "model_call_failure_rate": {
+          "numerator": 0,
+          "denominator": 24
+        },
+        "case_failure_category_rate": {
+          "numerator": 21,
+          "denominator": 24
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    }
+  },
+  "summary_generated_at": "2026-12-08T02:42:57.118424+00:00"
+}
