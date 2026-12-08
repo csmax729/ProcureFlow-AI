@@ -1,6 +1,89 @@
 # ProcureFlow AI architecture
 
-## First release
+## Agentic platform
+
+FastAPI verifies a Keycloak-issued access token and enforces the required scope and role. LangGraph extracts structured purchase fields, chooses allowed evidence tools, evaluates the canonical domain rules, and interrupts for the assigned approver. PostgreSQL persists graph checkpoints and the procurement record. The order and budget debit are written within one database transaction with an audit event.
+
+```mermaid
+flowchart TD
+    UI[Streamlit or API client] --> API[FastAPI]
+    ID[Keycloak OAuth 2.0 and OIDC] --> API
+    API --> GRAPH[LangGraph intake and evidence workflow]
+    GRAPH --> MODEL[Configured chat model]
+    GRAPH --> MCP[Scoped MCP read tools]
+    MCP --> DATA[(PostgreSQL procurement data)]
+    MCP --> RAG[Chroma policy evidence]
+    MCP --> KG[RDFLib and SHACL relationship evidence]
+    GRAPH --> RULES[Deterministic workflow rules]
+    RULES -->|Eligible| REVIEW[Checkpoint and wait for assignee]
+    RULES -->|Rejected or escalated| AUDIT[Record reason and evidence]
+    REVIEW -->|Rejection| AUDIT
+    REVIEW -->|Authorized approval| ORDER[Transaction creates simulated order and debits budget]
+    ORDER --> DATA
+    GRAPH --> DATA
+    AUDIT --> DATA
+```
+
+Supplier eligibility, budget, policy, knowledge, and order status tools are read-only over MCP. A model-selected tool call cannot authorize or write an order. The application checks the assignee and independent approval when the workflow resumes. PostgreSQL protects concurrent decisions and preserves a canonical order if the request is retried across a checkpoint interruption. [Authorization ADR](adr/0001-deterministic-authorization.md)
+
+Offline retrieval loads synthetic Markdown, writes source-revisioned chunks and numerical embeddings to Chroma, and returns verbatim quotes with citation IDs. Exact cosine scoring reads the candidate vectors for the configured model. This makes the small-corpus comparison reproducible and keeps cosine and MMR directly comparable. Query work grows with the number of indexed chunks, so larger corpora would need indexed candidate selection. The ontology reads RDF/XML OWL, Turtle facts, and Turtle SHACL shapes, validates the graph, and resolves a department approver with a bound SPARQL parameter. [Data boundaries ADR](adr/0002-procurement-data-boundaries.md)
+
+The local Compose project runs Streamlit with read-only access to the working directory's `reports` folder. It sends purchase operations to FastAPI using the user's access token. FastAPI obtains a distinct scoped service token for MCP tool calls. The public UI, API, MCP resource, and Keycloak issuer bind to loopback, and PostgreSQL is accessible within the Compose network. [Compose service definitions](../compose.yaml)
+
+## Workflow nodes and resume
+
+```mermaid
+flowchart LR
+    Start((Start)) --> Intake[intake]
+    Intake -->|Missing facts| Clarify[clarify]
+    Intake -->|Invalid extraction| End((End))
+    Intake -->|Complete| Plan[plan]
+    Plan --> Evidence[evidence]
+    Evidence -->|Required check fails| End
+    Evidence --> Evaluate[evaluate]
+    Evaluate -->|Invalid domain input| End
+    Evaluate --> Explain[explain]
+    Explain -->|Rejected or escalated| End
+    Explain -->|Pending approval| Wait[await_approval]
+    Wait -->|Verified assignee resumes| Apply[apply_decision]
+    Apply --> End
+    Clarify --> End
+```
+
+The graph covers planning, guarded tool calls, human-in-the-loop interrupt and resume, and a deterministic transactional write. Supplier, budget, and policy checks are required. The model can also select ontology evidence, and MCP validates the graph with SHACL when its knowledge service starts. [Graph nodes](../procureflow/agent/runner.py) · [Security design](security.md)
+
+## Identity, evidence, and data boundaries
+
+```mermaid
+sequenceDiagram
+    participant User as Requester or assigned approver
+    participant OIDC as Keycloak
+    participant API as FastAPI and LangGraph
+    participant MCP as MCP read tools
+    participant DB as PostgreSQL
+    User->>OIDC: OAuth device sign-in
+    OIDC-->>User: API-audience access token
+    User->>API: Submit or decide with bearer token
+    API->>OIDC: Verify signature and obtain separate service token
+    API->>MCP: Read evidence with scoped MCP-audience token
+    MCP-->>API: Supplier, budget, policy and optional ontology evidence
+    API->>DB: Save workflow checkpoint
+    API->>DB: On authorized approval, recheck budget and atomically write the order
+```
+
+```mermaid
+flowchart LR
+    Request[Demo laptop request] -->|submittedBy| Employee[Demo employee]
+    Request -->|usesSupplier| Supplier[Dell]
+    Request -->|governedBy| Policy[Independent approval]
+    Employee -->|belongsTo| Eng[Engineering]
+    Eng -->|hasApprover| Manager[Engineering manager]
+    Manager -->|belongsTo| Eng
+```
+
+The ontology models these synthetic relationships. The RAG index holds versioned policy text and lexical or neural vectors. Prompts specify extraction and evidence-selection behavior. PostgreSQL holds transactional values and checkpoints. Deterministic rules enforce eligibility and apply the correct approval threshold. [Turtle facts](../data/ontology/procurement.ttl) · [Retrieval configuration](retrieval.md) · [Data boundaries ADR](adr/0002-procurement-data-boundaries.md)
+
+## Legacy local demo
 
 The CLI and loopback HTTP API use the same Python workflow. A structured request supplies a stable request ID, requester, department, supplier, line item, quantity, and whole-rupee unit price. The workflow checks supplier eligibility and budget, selects the authorized approver, and records its decision with policy identifiers. Only a successful approval can create a simulated purchase order and debit the demo budget.
 
@@ -19,9 +102,9 @@ The service stores request records, order identifiers, budget balances, and audi
 | `BUDGET-001` | Escalate unknown departments and reject requests that exceed available funds. Recheck funds at approval |
 | `APPROVAL-001` | Assign the department manager or finance director based on value. Escalate if the assignment would let the requester approve their own request |
 
-## Target architecture
+## Design references
 
-The proposed architecture uses LangGraph to orchestrate intake, checking, approval, and execution. FastAPI and OAuth 2.0 handle authenticated API access. MCP tools expose supplier, budget, and simulated order operations. The policy retriever supplies citations, and the procurement ontology supports structured relationship checks. A deterministic policy decision and an authorized human approval gate order execution. The evaluation harness runs independently of the live workflow.
+The initial diagrams supplied with the project brief capture the proposed system and its relationships. The platform design keeps the purchase order transaction inside the application and exposes read-only order status through MCP. Tests and benchmark commands evaluate the workflow outside the request path.
 
 ![Proposed procurement architecture with policy retrieval, MCP tools, and knowledge graph checks feeding compliance validation and human approval](assets/architecture.svg)
 
@@ -35,26 +118,8 @@ The proposed architecture uses LangGraph to orchestrate intake, checking, approv
 
 ![Proposed knowledge graph connecting a purchase request to an employee, department, supplier, budget, policy, and approver](assets/knowledge-graph.svg)
 
-## Delivery plan
+The delivery audit links each phase to executable checks and reports, with separate notes for local providers and deployment. [Implementation audit](implementation-audit.md)
 
-1. **Durable workflow.** Move the workflow to LangGraph with checkpointing. Add FastAPI, a PostgreSQL transaction for budget debit and order creation, scoped MCP tools, and authenticated approvers.
-2. **Procurement evidence.** Index synthetic policies with citations. Add RDF, SPARQL, and SHACL checks for employee, department, and approver relationships. Compare chunk size, embedding models, top-k, and reranking on a labeled retrieval set.
-3. **Evaluation and demo.** Expand the case set, freeze a held-out split, and track failures by workflow routing, tool behavior, fixture data, retrieval, or LLM output. Add a dashboard populated by runs, with trace links where available.
+## Evaluation evidence
 
-## Proposed evaluation targets
-
-These figures describe the planned evaluation dashboard. Report measured values with the run date, case counts, and evaluation version when those measurements exist.
-
-| Measure | Illustrative target |
-| --- | ---: |
-| End-to-end task completion | ≥90% |
-| Tool selection accuracy | ≥95% |
-| Agent routing accuracy | ≥95% |
-| Retrieval recall@5 | ≥90% |
-| LLM groundedness pass rate | ≥90% |
-| Workflow completion | ≥90% |
-| Policy enforcement | 100% |
-| Unauthorized executions | 0 |
-| Labeled golden cases | Up to 100 planned |
-
-The planned case set covers approval, rejection, insufficient funds, unknown suppliers, unauthorized approval, retries, retrieval quality, and dependency failures. Keep development cases and held-out cases in explicitly labeled splits. Measure retrieval metrics against labeled policy references and use deterministic checks for order creation, budget changes, and policy enforcement.
+The version-two golden dataset includes separate development and held-out files for routine purchases, ambiguous intake, approval and rejection, dependency failures, concurrency, and replay. A separate integration manifest maps security scenarios to executable tests. The dashboard reads actual reports for deterministic checks, scripted and live model runs, retrieval configurations, and authenticated integration. [Methodology](evaluation.md) · [Measured reports](../reports)

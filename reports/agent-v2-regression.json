@@ -1,0 +1,177 @@
+{
+  "dataset_version": "procureflow-golden-v2",
+  "dataset_sha256": "d8d422352ba3df1af7fc13649fdf0c7f777a88ae3b54eb0a399d4bf6bcc54ff2",
+  "split": "all",
+  "suite": "all",
+  "case_count": 68,
+  "evidence": {
+    "backend": "fixtures"
+  },
+  "baseline": {
+    "provider": "scripted",
+    "model": "fixture-parser-v2",
+    "model_quality": "simulated",
+    "model_revision": null,
+    "prompt_version": "procureflow-v1",
+    "revision": "d28e163e7b89+release-worktree",
+    "concurrency": 1
+  },
+  "current": {
+    "provider": "scripted",
+    "model": "fixture-parser-v2",
+    "model_quality": "simulated",
+    "model_revision": null,
+    "prompt_version": "procureflow-v1",
+    "revision": "working-tree",
+    "concurrency": 1
+  },
+  "max_rate_regression": 0,
+  "metric_deltas": {
+    "workflow_pass_rate": 0.0,
+    "routing_accuracy": 0.0,
+    "workflow_completion_rate": 0.0,
+    "tool_selection_accuracy": 0.0,
+    "evidence_sufficiency_rate": 0.0,
+    "explanation_completeness_rate": 0.0,
+    "factual_consistency_rate": 0.0,
+    "structured_intake_rate": 0.0,
+    "budget_integrity_rate": 0.0,
+    "citation_groundedness_rate": 0.0,
+    "model_grounded_citation_rate": 0.0,
+    "policy_enforcement_rate": 0.0,
+    "failure_recovery_rate": 0.0,
+    "fallback_correctness_rate": 0.0,
+    "intake_field_accuracy": 0.0,
+    "tool_argument_accuracy": 0.0,
+    "evidence_relevance": 0.0,
+    "authorization_enforcement_rate": 0.0,
+    "unauthorized_orders": 0,
+    "duplicate_order_events": 0,
+    "ledger_mismatches": 0
+  },
+  "metrics": {
+    "baseline": {
+      "workflow_pass_rate": 1.0,
+      "routing_accuracy": 1.0,
+      "workflow_completion_rate": 1.0,
+      "tool_selection_accuracy": 0.9787234042553191,
+      "evidence_sufficiency_rate": 1.0,
+      "explanation_completeness_rate": 1.0,
+      "factual_consistency_rate": 1.0,
+      "structured_intake_rate": 0.9705882352941176,
+      "budget_integrity_rate": 1.0,
+      "citation_groundedness_rate": 1.0,
+      "model_grounded_citation_rate": 0.9523809523809523,
+      "policy_enforcement_rate": 1.0,
+      "failure_recovery_rate": 1.0,
+      "fallback_correctness_rate": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "evidence_relevance": 0.6363636363636364,
+      "intake_field_accuracy": 1.0,
+      "authorization_enforcement_rate": 1.0,
+      "fallback_rate": 0.047619047619047616,
+      "model_call_failure_rate": 0.018867924528301886,
+      "case_failure_category_rate": 0.19117647058823528,
+      "unsupported_claim_rate": null,
+      "cases": 68,
+      "passed": 68,
+      "intake_fields_scored": 330,
+      "authorization_attempts": 6,
+      "unauthorized_orders": 0,
+      "duplicate_order_events": 0,
+      "ledger_mismatches": 0,
+      "injected_fault_cases": 15,
+      "recovery_cases": 5,
+      "failures_by_category": {
+        "llm": 5,
+        "tool": 3,
+        "agent": 2,
+        "retrieval": 1,
+        "data": 2
+      },
+      "model_response_latency": {
+        "count": 159,
+        "median_ms": 0.028,
+        "p95_ms": 0.141
+      },
+      "workflow_latency": {
+        "count": 68,
+        "median_ms": 39.325,
+        "p95_ms": 60.023
+      },
+      "token_usage": {
+        "observed_cases": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      }
+    },
+    "current": {
+      "workflow_pass_rate": 1.0,
+      "routing_accuracy": 1.0,
+      "workflow_completion_rate": 1.0,
+      "tool_selection_accuracy": 0.9787234042553191,
+      "evidence_sufficiency_rate": 1.0,
+      "explanation_completeness_rate": 1.0,
+      "factual_consistency_rate": 1.0,
+      "structured_intake_rate": 0.9705882352941176,
+      "budget_integrity_rate": 1.0,
+      "citation_groundedness_rate": 1.0,
+      "model_grounded_citation_rate": 0.9523809523809523,
+      "policy_enforcement_rate": 1.0,
+      "failure_recovery_rate": 1.0,
+      "fallback_correctness_rate": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "evidence_relevance": 0.6363636363636364,
+      "intake_field_accuracy": 1.0,
+      "authorization_enforcement_rate": 1.0,
+      "fallback_rate": 0.047619047619047616,
+      "model_call_failure_rate": 0.018867924528301886,
+      "case_failure_category_rate": 0.19117647058823528,
+      "unsupported_claim_rate": null,
+      "cases": 68,
+      "passed": 68,
+      "intake_fields_scored": 330,
+      "authorization_attempts": 6,
+      "unauthorized_orders": 0,
+      "duplicate_order_events": 0,
+      "ledger_mismatches": 0,
+      "injected_fault_cases": 15,
+      "recovery_cases": 5,
+      "failures_by_category": {
+        "llm": 5,
+        "tool": 3,
+        "agent": 2,
+        "retrieval": 1,
+        "data": 2
+      },
+      "model_response_latency": {
+        "count": 159,
+        "median_ms": 0.029,
+        "p95_ms": 0.131
+      },
+      "workflow_latency": {
+        "count": 68,
+        "median_ms": 36.412,
+        "p95_ms": 55.572
+      },
+      "token_usage": {
+        "observed_cases": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      }
+    }
+  },
+  "same_concurrency_setting": true,
+  "failure_category_deltas": {
+    "agent": 0,
+    "data": 0,
+    "llm": 0,
+    "retrieval": 0,
+    "tool": 0
+  },
+  "case_changes": [],
+  "regressions": [],
+  "generated_at": "2026-12-08T02:46:37.638072+00:00"
+}

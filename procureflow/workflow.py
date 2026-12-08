@@ -96,6 +96,11 @@ class RequestRecord:
     policy_ids: list[str] = field(default_factory=list)
     audit_events: list[dict] = field(default_factory=list)
 
+    @classmethod
+    def restore(cls, document: dict) -> "RequestRecord":
+        """Rehydrate the internal, version-one request document from storage."""
+        return cls(**{**document, "request": PurchaseRequest.from_payload(document["request"])})
+
     def audit(self, event: str, actor: str, detail: str) -> None:
         self.audit_events.append(
             {
@@ -131,6 +136,20 @@ class ProcureFlow:
         self._budgets = DEPARTMENT_BUDGETS.copy()
         self._requests: dict[str, RequestRecord] = {}
         self._lock = Lock()
+
+    @classmethod
+    def for_transaction(cls, budgets: dict[str, int], record: RequestRecord | None) -> "ProcureFlow":
+        """Apply the same rules to records locked by an external transaction."""
+        workflow = cls()
+        workflow._budgets = budgets.copy()
+        if record is not None:
+            workflow._requests[record.request.request_id] = record
+        return workflow
+
+    def storage_record(self, request_id: str) -> dict:
+        """Return an internal storage snapshot, including the prior decision."""
+        with self._lock:
+            return asdict(self._find(request_id))
 
     def submit(self, payload: dict) -> dict:
         request = PurchaseRequest.from_payload(payload)
@@ -187,6 +206,12 @@ class ProcureFlow:
     def list_requests(self) -> list[dict]:
         with self._lock:
             return [record.snapshot() for record in self._requests.values()]
+
+    def available_budget(self, department: str) -> int | None:
+        """Read available whole rupees for an advisory budget check."""
+        validate_slug(department, "department")
+        with self._lock:
+            return self._budgets.get(department)
 
     def _find(self, request_id: str) -> RequestRecord:
         validate_slug(request_id, "request_id")

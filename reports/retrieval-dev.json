@@ -1,0 +1,2304 @@
+{
+  "dataset_version": "policy-retrieval-v1",
+  "split": "dev",
+  "top_k": 5,
+  "case_count": 8,
+  "method": "Rank Chroma-stored vectors by cosine or cosine with MMR, score source IDs at cutoff, and macro-average over requests",
+  "run_utc": "2026-12-07T15:56:39+00:00",
+  "environment": {
+    "platform": "Windows",
+    "python": "3.11.7",
+    "chromadb": "1.5.9",
+    "numpy": "2.4.6"
+  },
+  "configurations": [
+    {
+      "index_fingerprint": "37bd98aef772d74f716fa6fb1b5cfba32f8aff50fffa9b1b86be37be2b89961f",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 256,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 24,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 7.659,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "supplier-eligibility",
+            "order-execution",
+            "intake-clarification",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.29
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "budget-availability",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.128
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "intake-clarification",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.136
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "budget-availability",
+            "audit-evidence",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.738
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "identity-and-access",
+            "approval-routing",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.027
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "identity-and-access",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 13.002
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "identity-and-access",
+            "supplier-eligibility",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 17.132
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "supplier-eligibility",
+            "dependency-failures",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 13.634
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "37bd98aef772d74f716fa6fb1b5cfba32f8aff50fffa9b1b86be37be2b89961f",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 256,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 24,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 11.448,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "dependency-failures",
+            "intake-clarification",
+            "order-execution",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 26.094
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "budget-availability",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.614
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "identity-and-access",
+            "order-execution",
+            "intake-clarification",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.424
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "supplier-eligibility",
+            "audit-evidence",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.597
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "identity-and-access",
+            "intake-clarification",
+            "approval-routing",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.277
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "identity-and-access",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.281
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "identity-and-access",
+            "approval-routing",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 17.282
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "supplier-eligibility",
+            "approval-routing",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 14.196
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "9409b88c7b60627b5c2714e057153b775dd6b43b3eea0b03d4d8ca5c2f64a98f",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 256,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 24,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 12.712,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "approval-routing",
+            "identity-and-access",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.245
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "budget-availability",
+            "approval-routing",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 14.755
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "budget-availability",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 15.745
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "dependency-failures",
+            "budget-availability",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.905
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "approval-routing",
+            "approval-routing",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.129
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.668
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "identity-and-access",
+            "intake-clarification",
+            "supplier-eligibility",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 17.247
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "dependency-failures",
+            "identity-and-access",
+            "audit-evidence",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 17.048
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "9409b88c7b60627b5c2714e057153b775dd6b43b3eea0b03d4d8ca5c2f64a98f",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 256,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 24,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 10.431,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "identity-and-access",
+            "approval-routing",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.19
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "budget-availability",
+            "approval-routing",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.227
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "audit-evidence",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.232
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "dependency-failures",
+            "order-execution",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.959
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "approval-routing",
+            "identity-and-access",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 15.297
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "audit-evidence",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.79
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "intake-clarification",
+            "supplier-eligibility",
+            "identity-and-access",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.847
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "audit-evidence",
+            "dependency-failures",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.631
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "3e71128c9466d9da1d18b5c32ea591c7cc9751a421a2d14645e91848b2f5c9d7",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 512,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 9.649,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "supplier-eligibility",
+            "intake-clarification",
+            "order-execution",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 14.637
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "intake-clarification",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.917
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "intake-clarification",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.382
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "budget-availability",
+            "order-execution",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.572
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "identity-and-access",
+            "approval-routing",
+            "budget-availability",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.131
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "supplier-eligibility",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.815
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "supplier-eligibility",
+            "identity-and-access",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.98
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "supplier-eligibility",
+            "identity-and-access",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.274
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "3e71128c9466d9da1d18b5c32ea591c7cc9751a421a2d14645e91848b2f5c9d7",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 512,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 4.772,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "supplier-eligibility",
+            "intake-clarification",
+            "audit-evidence",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.179
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "approval-routing",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.373
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "order-execution",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.194
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "supplier-eligibility",
+            "order-execution",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.876
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "identity-and-access",
+            "approval-routing",
+            "approval-routing",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.262
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "audit-evidence",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.668
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "identity-and-access",
+            "approval-routing",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.348
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "supplier-eligibility",
+            "identity-and-access",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.161
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "7ff5e89b314af934646bcfe5ab8532c892d38eacd611d71a010c8dbe155a8e99",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 512,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 7.838,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "intake-clarification",
+            "approval-routing",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.784
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "intake-clarification",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.618
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "budget-availability",
+            "budget-availability",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.652
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "dependency-failures",
+            "order-execution",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.943
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "approval-routing",
+            "budget-availability",
+            "supplier-eligibility",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.426
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "order-execution",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.251
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "identity-and-access",
+            "intake-clarification",
+            "supplier-eligibility",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.63
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "audit-evidence",
+            "approval-routing",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.874
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "7ff5e89b314af934646bcfe5ab8532c892d38eacd611d71a010c8dbe155a8e99",
+      "configuration": {
+        "chunking": "fixed",
+        "chunk_size": 512,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 6.485,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "order-execution",
+            "intake-clarification",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.082
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "intake-clarification",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.995
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "budget-availability",
+            "order-execution",
+            "audit-evidence",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.522
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "dependency-failures",
+            "approval-routing",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.053
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "approval-routing",
+            "identity-and-access",
+            "intake-clarification",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.813
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "dependency-failures",
+            "intake-clarification",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.447
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "intake-clarification",
+            "identity-and-access",
+            "supplier-eligibility",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.076
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "audit-evidence",
+            "dependency-failures",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.315
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "8de3d64fbfae81e9413940e4a8b0af28d7997f7b914a4edcd1cd662dbbcdff72",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 256,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 25,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 5.209,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "audit-evidence",
+            "supplier-eligibility",
+            "order-execution",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.817
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "budget-availability",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.618
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "intake-clarification",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.113
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "budget-availability",
+            "order-execution",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.778
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "identity-and-access",
+            "approval-routing",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.305
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "identity-and-access",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.724
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "identity-and-access",
+            "supplier-eligibility",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.299
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "dependency-failures",
+            "supplier-eligibility",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.773
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "8de3d64fbfae81e9413940e4a8b0af28d7997f7b914a4edcd1cd662dbbcdff72",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 256,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 25,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 9.559,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "audit-evidence",
+            "order-execution",
+            "intake-clarification",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.358
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "supplier-eligibility",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.905
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "identity-and-access",
+            "order-execution",
+            "intake-clarification",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.76
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "audit-evidence",
+            "supplier-eligibility",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.681
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "identity-and-access",
+            "intake-clarification",
+            "approval-routing",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.207
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "audit-evidence",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.185
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "identity-and-access",
+            "approval-routing",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.437
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "supplier-eligibility",
+            "approval-routing",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.813
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "3ce9c1ff914fc03dae1a940cdb575baa5aa60c39401f6b22f178dd703f154192",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 256,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 25,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 8.507,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "approval-routing",
+            "identity-and-access",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.601
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "budget-availability",
+            "approval-routing",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.608
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "budget-availability",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.597
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "dependency-failures",
+            "order-execution",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.461
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "approval-routing",
+            "approval-routing",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 6.708
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "identity-and-access",
+            "intake-clarification",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.936
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "identity-and-access",
+            "supplier-eligibility",
+            "intake-clarification",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.413
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "dependency-failures",
+            "identity-and-access",
+            "audit-evidence",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 12.339
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "3ce9c1ff914fc03dae1a940cdb575baa5aa60c39401f6b22f178dd703f154192",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 256,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 25,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 8.235,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "approval-routing",
+            "identity-and-access",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 13.233
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "budget-availability",
+            "approval-routing",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.61
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "order-execution",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.061
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "approval-routing",
+            "dependency-failures",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.76
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "approval-routing",
+            "identity-and-access",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.876
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "audit-evidence",
+            "intake-clarification",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.919
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "intake-clarification",
+            "identity-and-access",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.55
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "audit-evidence",
+            "dependency-failures",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.041
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "a8e6c952f5bb22090d19ce34f92b9998c0ba94c87c8ec00892278bd213326bcf",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 512,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 4.686,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "supplier-eligibility",
+            "order-execution",
+            "dependency-failures",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 5.123
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "approval-routing",
+            "order-execution",
+            "budget-availability",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.957
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "identity-and-access",
+            "order-execution",
+            "intake-clarification",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.681
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "budget-availability",
+            "dependency-failures",
+            "audit-evidence",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.623
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "approval-routing",
+            "budget-availability",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.227
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "intake-clarification",
+            "identity-and-access",
+            "supplier-eligibility",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.652
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "identity-and-access",
+            "supplier-eligibility",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.805
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "dependency-failures",
+            "supplier-eligibility",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 4.69
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "a8e6c952f5bb22090d19ce34f92b9998c0ba94c87c8ec00892278bd213326bcf",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 512,
+        "embedding_model": "word-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 15.802,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "dependency-failures",
+            "order-execution",
+            "intake-clarification",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 15.206
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "approval-routing",
+            "order-execution",
+            "supplier-eligibility",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 13.879
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "identity-and-access",
+            "intake-clarification",
+            "order-execution",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.338
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "audit-evidence",
+            "budget-availability",
+            "supplier-eligibility",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 23.686
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "approval-routing",
+            "intake-clarification",
+            "audit-evidence",
+            "identity-and-access"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 20.15
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "intake-clarification",
+            "identity-and-access",
+            "audit-evidence",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 16.398
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "supplier-eligibility",
+            "identity-and-access",
+            "approval-routing",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 20.044
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "supplier-eligibility",
+            "approval-routing",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 12.058
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "aa7653434d37c8114f0e5596b357335daf80e3102040dbd74ec1198037963c82",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 512,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "similarity"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 12.576,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "approval-routing",
+            "identity-and-access",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 18.36
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "budget-availability",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 19.562
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "budget-availability",
+            "identity-and-access",
+            "order-execution"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 15.004
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "dependency-failures",
+            "approval-routing",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 13.766
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "approval-routing",
+            "identity-and-access",
+            "approval-routing"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.776
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "identity-and-access",
+            "audit-evidence",
+            "intake-clarification",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.387
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "identity-and-access",
+            "intake-clarification",
+            "supplier-eligibility",
+            "supplier-eligibility"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.227
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "dependency-failures",
+            "identity-and-access",
+            "audit-evidence",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.002
+        }
+      ]
+    },
+    {
+      "index_fingerprint": "aa7653434d37c8114f0e5596b357335daf80e3102040dbd74ec1198037963c82",
+      "configuration": {
+        "chunking": "recursive",
+        "chunk_size": 512,
+        "embedding_model": "char-trigram-tfidf-v1",
+        "retrieval": "mmr"
+      },
+      "indexed_chunks": 16,
+      "mean_recall": 1.0,
+      "mrr": 1.0,
+      "median_latency_ms": 15.748,
+      "observations": [
+        {
+          "case_id": "dev-01",
+          "expected_source_ids": [
+            "supplier-eligibility"
+          ],
+          "retrieved_source_ids": [
+            "supplier-eligibility",
+            "order-execution",
+            "identity-and-access",
+            "approval-routing",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 15.859
+        },
+        {
+          "case_id": "dev-02",
+          "expected_source_ids": [
+            "budget-availability"
+          ],
+          "retrieved_source_ids": [
+            "budget-availability",
+            "order-execution",
+            "approval-routing",
+            "budget-availability",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 14.218
+        },
+        {
+          "case_id": "dev-03",
+          "expected_source_ids": [
+            "approval-routing"
+          ],
+          "retrieved_source_ids": [
+            "approval-routing",
+            "order-execution",
+            "identity-and-access",
+            "order-execution",
+            "intake-clarification"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 15.223
+        },
+        {
+          "case_id": "dev-04",
+          "expected_source_ids": [
+            "order-execution"
+          ],
+          "retrieved_source_ids": [
+            "order-execution",
+            "dependency-failures",
+            "dependency-failures",
+            "approval-routing",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 12.992
+        },
+        {
+          "case_id": "dev-05",
+          "expected_source_ids": [
+            "intake-clarification"
+          ],
+          "retrieved_source_ids": [
+            "intake-clarification",
+            "intake-clarification",
+            "approval-routing",
+            "identity-and-access",
+            "budget-availability"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 21.42
+        },
+        {
+          "case_id": "dev-06",
+          "expected_source_ids": [
+            "identity-and-access"
+          ],
+          "retrieved_source_ids": [
+            "identity-and-access",
+            "audit-evidence",
+            "identity-and-access",
+            "intake-clarification",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 17.044
+        },
+        {
+          "case_id": "dev-07",
+          "expected_source_ids": [
+            "audit-evidence"
+          ],
+          "retrieved_source_ids": [
+            "audit-evidence",
+            "identity-and-access",
+            "supplier-eligibility",
+            "intake-clarification",
+            "dependency-failures"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 18.374
+        },
+        {
+          "case_id": "dev-08",
+          "expected_source_ids": [
+            "dependency-failures"
+          ],
+          "retrieved_source_ids": [
+            "dependency-failures",
+            "identity-and-access",
+            "budget-availability",
+            "dependency-failures",
+            "audit-evidence"
+          ],
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 15.638
+        }
+      ]
+    }
+  ]
+}

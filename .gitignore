@@ -1,12 +1,16 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .coverage
 .venv/
 venv/
 .env
 .env.*
 !.env.example
+*.gguf
+*.gguf.part
+*.gguf.partial
 dist/
 build/
 *.egg-info/

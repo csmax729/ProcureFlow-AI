@@ -1,0 +1,52 @@
+@prefix pf: <https://example.org/procureflow#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pf:HandleShape a sh:PropertyShape ; sh:path pf:handle ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:string ; sh:pattern "^[a-z0-9][a-z0-9_-]{0,63}$" .
+
+pf:DepartmentShape a sh:NodeShape ; sh:targetClass pf:Department ;
+    sh:property pf:HandleShape ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:minLength 1 ; sh:maxLength 120 ] ;
+    sh:property [ sh:path pf:hasApprover ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ; sh:class pf:Employee ] ;
+    sh:sparql [
+        sh:message "The department approver must belong to that department." ;
+        sh:select """
+            PREFIX pf: <https://example.org/procureflow#>
+            SELECT $this WHERE {
+                $this pf:hasApprover ?approver .
+                FILTER NOT EXISTS { ?approver pf:belongsTo $this }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Department handles must be unique." ;
+        sh:select """
+            PREFIX pf: <https://example.org/procureflow#>
+            SELECT $this WHERE {
+                $this pf:handle ?handle .
+                ?other a pf:Department ; pf:handle ?handle .
+                FILTER ($this != ?other)
+            }
+        """
+    ] .
+
+pf:EmployeeShape a sh:NodeShape ; sh:targetClass pf:Employee ;
+    sh:property pf:HandleShape ;
+    sh:property [ sh:path pf:belongsTo ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ; sh:class pf:Department ] .
+
+pf:SupplierShape a sh:NodeShape ; sh:targetClass pf:Supplier ;
+    sh:property pf:HandleShape .
+
+pf:PolicyShape a sh:NodeShape ; sh:targetClass pf:Policy ;
+    sh:property pf:HandleShape .
+
+pf:RequestShape a sh:NodeShape ; sh:targetClass pf:PurchaseRequest ;
+    sh:property pf:HandleShape ;
+    sh:property [ sh:path pf:submittedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pf:Employee ] ;
+    sh:property [ sh:path pf:usesSupplier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pf:Supplier ] ;
+    sh:property [ sh:path pf:governedBy ; sh:minCount 1 ; sh:class pf:Policy ] .

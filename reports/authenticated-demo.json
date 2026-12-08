@@ -1,0 +1,40 @@
+{
+  "verification": "authenticated_compose_live_model",
+  "recorded_at_utc": "2026-12-08T02:45:45.312739+00:00",
+  "model": {
+    "provider": "llamacpp",
+    "model": "procureflow-qwen"
+  },
+  "request_id": "demo-order-f0e5f625c0af",
+  "order_id": "po-demo-order-f0e5f625c0af",
+  "rejected_request_id": "demo-reject-fdaaa160f9fb",
+  "budget_debit_inr": 100000,
+  "requester_approval_denied": true,
+  "rejection_created_order": false,
+  "pending_checkpoint_restored": true,
+  "intake_and_approval_replay_verified": true,
+  "mcp_checks": [
+    "supplier_lookup",
+    "budget_lookup",
+    "policy_search",
+    "ontology_check"
+  ],
+  "policy_citations": [
+    "budget-availability#001",
+    "order-execution#001",
+    "supplier-eligibility#001",
+    "supplier-eligibility#002",
+    "urgent-procurement#002"
+  ],
+  "ontology_citations": [
+    "KG-APPROVER-engineering"
+  ],
+  "explanation_source": "fallback",
+  "audit_events": [
+    "request_submitted",
+    "approval_requested",
+    "approval_granted",
+    "purchase_order_created"
+  ],
+  "dashboard_http_status": 200
+}
