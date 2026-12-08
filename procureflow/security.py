@@ -34,14 +34,16 @@ class Principal:
 
 
 class OIDCVerifier:
-    """Verify signed access tokens for one issuer and one audience."""
+    """Verify signed access tokens for a configured issuer, audience and client."""
 
     def __init__(
         self, issuer: str, audience: str, jwks_url: str, *,
+        allowed_client_id: str | None = None,
         resolve_key: Callable[[str], Any] | None = None,
     ) -> None:
         self._issuer = issuer.rstrip("/")
         self._audience = audience
+        self._allowed_client_id = allowed_client_id
         jwks = jwt.PyJWKClient(jwks_url, timeout=3, lifespan=300)
         self._resolve_key = resolve_key if resolve_key is not None else jwks.get_signing_key_from_jwt
 
@@ -62,6 +64,10 @@ class OIDCVerifier:
             if claims.get("typ") != "Bearer" and header.get("typ", "").lower() != "at+jwt":
                 raise ValueError("Expected an OAuth access token")
             client = claims.get("azp") or claims.get("client_id")
+            if self._allowed_client_id is not None and client != self._allowed_client_id:
+                raise ValueError("Access token belongs to another OAuth client")
+            if not claims["sub"] or (client is not None and not isinstance(client, str)):
+                raise ValueError("Invalid subject or client claim")
             username = claims.get("preferred_username") or client
             validate_slug(username, "principal")
             role_claim = claims.get("realm_access", {}).get("roles", [])
@@ -93,7 +99,7 @@ class ServiceTokenProvider:
 
     async def _refresh(self) -> None:
         try:
-            async with httpx.AsyncClient(timeout=3) as client:
+            async with httpx.AsyncClient(timeout=3, trust_env=False) as client:
                 response = await client.post(
                     self._url, auth=self._auth,
                     data={"grant_type": "client_credentials", "scope": self._scope},

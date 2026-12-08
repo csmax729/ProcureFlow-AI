@@ -1,6 +1,5 @@
 """Streamlit procurement workbench and measured evaluation reports."""
 
-import json
 import os
 import re
 from pathlib import Path
@@ -9,6 +8,7 @@ from uuid import uuid4
 import httpx
 import streamlit as st
 
+from procureflow.dashboard import evaluation
 
 API_URL = os.getenv("PROCUREFLOW_API_URL", "http://127.0.0.1:8000").rstrip("/")
 REPORT_DIR = Path(os.getenv("PROCUREFLOW_REPORT_DIR", str(Path(__file__).resolve().parents[1] / "reports")))
@@ -109,63 +109,6 @@ def procurement() -> None:
         display_request(st.session_state.reported_request, token, identity)
 
 
-def evaluation() -> None:
-    candidates = sorted(REPORT_DIR.glob("*.json"))
-    if not candidates:
-        st.info("Run the evaluation commands in the README to generate measured results.")
-        return
-    filename = st.selectbox("Evaluation report", candidates, format_func=lambda path: path.stem)
-    try:
-        report = json.loads(filename.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        st.error("This report could not be read.")
-        return
-    version = report.get("dataset_version")
-    split = report.get("split")
-    if version and split:
-        st.caption(f"Dataset {version} · {split}")
-    if "configurations" in report:
-        cutoff = report["top_k"]
-        st.write(f"{report['case_count']} labeled queries · Recall@{cutoff} and mean reciprocal rank")
-        configurations = [
-            {
-                **row["configuration"],
-                f"Recall@{cutoff}": row["mean_recall"],
-                "MRR": row["mrr"],
-                "Median latency (ms)": row["median_latency_ms"],
-            }
-            for row in report["configurations"]
-        ]
-        st.dataframe(configurations, hide_index=True)
-    else:
-        metrics = report.get("metrics", {})
-        quality = report.get("model_quality")
-        if quality:
-            st.caption(f"{quality.title()} model run · {report.get('provider', '')} · {report.get('model', '')}")
-        rates = ("routing_accuracy", "tool_selection_accuracy", "citation_groundedness_rate")
-        for column, key in zip(st.columns(3), rates, strict=True):
-            rate = metrics.get(key)
-            if rate is not None:
-                column.metric(key.replace("_", " ").title(), f"{rate:.1%}")
-        counts = {
-            name.replace("_", " "): value for name, value in metrics.items()
-            if isinstance(value, (int, float)) and name not in rates
-        }
-        if counts:
-            st.dataframe([{"measure": name, "value": value} for name, value in counts.items()], hide_index=True)
-        failures = metrics.get("failures_by_category")
-        if failures:
-            st.bar_chart(
-                [{"category": name, "count": value} for name, value in failures.items()],
-                x="category", y="count", horizontal=True,
-            )
-        if "results" in report:
-            with st.expander("Case results"):
-                st.json(report["results"])
-        with st.expander("Run metadata"):
-            st.json({key: value for key, value in report.items() if key not in {"metrics", "results"}})
-
-
 def main() -> None:
     st.set_page_config(page_title="ProcureFlow AI", layout="wide")
     st.title("ProcureFlow AI")
@@ -173,7 +116,7 @@ def main() -> None:
     with workbench:
         procurement()
     with metrics:
-        evaluation()
+        evaluation(REPORT_DIR)
 
 
 if __name__ == "__main__":

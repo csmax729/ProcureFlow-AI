@@ -99,6 +99,25 @@ def test_graph_resumes_from_durable_checkpoint_after_new_runner(isolated_dsn):
         runner.run(_resume_checkpoint(isolated_dsn))
 
 
+def test_graph_lock_excludes_advancement_without_holding_an_open_transaction(isolated_dsn):
+    loop_factory = asyncio.SelectorEventLoop if sys.platform == "win32" else None
+    with asyncio.Runner(loop_factory=loop_factory) as runner:
+        runner.run(_check_graph_lock(isolated_dsn))
+
+
+async def _check_graph_lock(dsn):
+    key = "procureflow:graph:lock-probe"
+    async with await psycopg.AsyncConnection.connect(dsn, autocommit=True) as conn:
+        await conn.execute("SET statement_timeout = '5s'")
+        await conn.execute("CREATE TABLE graph_lock_probe (id text)")
+        async with lock_graph_thread(dsn, "lock-probe"):
+            cursor = await conn.execute("SELECT pg_try_advisory_lock(hashtextextended(%s, 0))", (key,))
+            assert await cursor.fetchone() == (False,)
+            await conn.execute("CREATE INDEX CONCURRENTLY graph_lock_probe_idx ON graph_lock_probe (id)")
+        cursor = await conn.execute("SELECT pg_try_advisory_lock(hashtextextended(%s, 0))", (key,))
+        assert await cursor.fetchone() == (True,)
+
+
 async def _resume_checkpoint(isolated_dsn):
     workflow = PostgresWorkflow(isolated_dsn)
     workflow.open()

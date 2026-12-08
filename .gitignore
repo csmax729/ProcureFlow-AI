@@ -8,6 +8,9 @@ venv/
 .env
 .env.*
 !.env.example
+*.gguf
+*.gguf.part
+*.gguf.partial
 dist/
 build/
 *.egg-info/

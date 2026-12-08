@@ -13,6 +13,7 @@ venv
 .ruff_cache
 *.gguf
 *.gguf.part
+*.gguf.partial
 .coverage
 build
 dist

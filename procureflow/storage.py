@@ -1,7 +1,7 @@
 """PostgreSQL persistence for the existing procurement rules and LangGraph threads."""
 
 from collections.abc import AsyncIterator, Iterator
-from contextlib import asynccontextmanager, contextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager, contextmanager
 
 from psycopg import AsyncConnection, Connection
 from psycopg.rows import dict_row
@@ -155,25 +155,25 @@ class PostgresWorkflow:
 
 
 @asynccontextmanager
-async def lock_checkpoint_schema(dsn: str) -> AsyncIterator[None]:
-    """Serialize migrations without an open transaction blocking concurrent indexes."""
+async def _session_lock(dsn: str, key: str, timeout: str) -> AsyncIterator[None]:
     async with await AsyncConnection.connect(dsn, autocommit=True, connect_timeout=5) as conn:
-        await conn.execute("SET lock_timeout = '15s'")
+        await conn.execute("SELECT set_config('lock_timeout', %s, false)", (timeout,))
         await conn.execute(
             "SELECT pg_advisory_lock(hashtextextended(%s, 0))",
-            ("procureflow:checkpoint-schema",),
+            (key,),
         )
-        # Closing this dedicated session releases its advisory lock.
-        yield
+        try:
+            yield
+        finally:
+            # Unlock before returning to the caller. Session close still covers lost connections.
+            await conn.execute("SELECT pg_advisory_unlock(hashtextextended(%s, 0))", (key,))
 
 
-@asynccontextmanager
-async def lock_graph_thread(dsn: str, request_id: str) -> AsyncIterator[None]:
-    """Serialize resume and retry for this LangGraph thread across API processes."""
-    async with await AsyncConnection.connect(dsn, connect_timeout=5) as conn:
-        await conn.execute("SET LOCAL lock_timeout = '5s'")
-        await conn.execute(
-            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
-            (f"procureflow:graph:{request_id}",),
-        )
-        yield
+def lock_checkpoint_schema(dsn: str) -> AbstractAsyncContextManager[None]:
+    """Serialize migrations while PostgreSQL builds concurrent indexes."""
+    return _session_lock(dsn, "procureflow:checkpoint-schema", "15s")
+
+
+def lock_graph_thread(dsn: str, request_id: str) -> AbstractAsyncContextManager[None]:
+    """Serialize graph resume and retry while model calls run outside a transaction."""
+    return _session_lock(dsn, f"procureflow:graph:{request_id}", "5s")

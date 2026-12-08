@@ -3,15 +3,58 @@
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2AuthorizationCodeBearer
 from psycopg import Error as PostgresError
 from pydantic import BaseModel, Field, StringConstraints
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from .agent import AgentRunner, AgentUnavailable
 from .agent.models import Slug, StructuredOutput
 from .security import API_SCOPES, AuthError, OIDCVerifier, Principal
 from .workflow import InvalidRequest, RequestConflict, RequestNotFound, UnauthorizedDecision
+
+
+# Allow the entire 4,000-character message even when every character is JSON-escaped.
+MAX_REQUEST_BODY_BYTES = 64 * 1024
+
+
+class _LimitRequestBody:
+    def __init__(self, app: ASGIApp) -> None:
+        self._app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope["method"] != "POST":
+            await self._app(scope, receive, send)
+            return
+
+        content = bytearray()
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            fragment = message.get("body", b"")
+            if len(content) + len(fragment) > MAX_REQUEST_BODY_BYTES:
+                response = JSONResponse({"detail": "The request body is too large."}, status_code=413)
+                await response(scope, receive, send)
+                return
+            content.extend(fragment)
+            if not message.get("more_body", False):
+                break
+
+        buffered: bytes | None = bytes(content)
+        del content
+
+        async def read_body() -> Message:
+            nonlocal buffered
+            if buffered is None:
+                return await receive()
+            message = {"type": "http.request", "body": buffered, "more_body": False}
+            buffered = None
+            return message
+
+        await self._app(scope, read_body, send)
 
 
 class IntakeRequest(StructuredOutput):
@@ -96,6 +139,7 @@ def build_api(
     runner: AgentRunner | None = None, verifier: OIDCVerifier | None = None,
 ) -> FastAPI:
     app = FastAPI(title="ProcureFlow AI", version="0.2.0", lifespan=lifespan)
+    app.add_middleware(_LimitRequestBody)
     if runner is not None and verifier is not None:
         app.state.runner = runner
         app.state.verifier = verifier
@@ -128,6 +172,11 @@ def build_api(
 
     for kind in error_codes:
         app.add_exception_handler(kind, workflow_error)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_input(_: Request, error: RequestValidationError) -> JSONResponse:
+        details = [{name: issue[name] for name in ("loc", "msg", "type")} for issue in error.errors()]
+        return JSONResponse({"detail": details}, status_code=422)
 
     @app.get("/healthz")
     async def health() -> dict[str, str]:

@@ -1,3 +1,4 @@
+import json
 import time
 
 import httpx
@@ -7,7 +8,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 
 from procureflow.agent import AgentRunner
 from procureflow.security import OIDCVerifier
-from procureflow.webapi import build_api
+from procureflow.webapi import MAX_REQUEST_BODY_BYTES, build_api
 from procureflow.workflow import ProcureFlow
 
 
@@ -46,7 +47,10 @@ def bearer(signing_key, username: str, role: str, scope: str, **overrides) -> di
 
 
 def client_for(signing_key):
-    verifier = OIDCVerifier(ISSUER, AUDIENCE, f"{ISSUER}/certs", resolve_key=lambda _: signing_key.public_key())
+    verifier = OIDCVerifier(
+        ISSUER, AUDIENCE, f"{ISSUER}/certs", allowed_client_id="procureflow-ui",
+        resolve_key=lambda _: signing_key.public_key(),
+    )
     workflow = ProcureFlow()
     runner = AgentRunner(ScriptedModel(), workflow)
     app = build_api(f"{ISSUER}/auth", f"{ISSUER}/token", runner=runner, verifier=verifier)
@@ -88,7 +92,10 @@ async def test_signed_token_and_independent_human_approval(signing_key):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("invalid_claim", [{"aud": "procureflow-mcp"}, {"iss": "https://another.example"}, {"exp": 1}, {"typ": "ID"}])
+@pytest.mark.parametrize("invalid_claim", [
+    {"aud": "procureflow-mcp"}, {"iss": "https://another.example"}, {"exp": 1}, {"typ": "ID"},
+    {"azp": "other-oauth-client"}, {"azp": None}, {"sub": ""},
+])
 async def test_invalid_jwt_claim_is_denied(signing_key, invalid_claim):
     client, _ = client_for(signing_key)
     async with client:
@@ -104,3 +111,36 @@ async def test_absent_and_wrong_signature_credentials_are_denied(signing_key):
         assert (await client.get("/v1/identity")).status_code == 401
         headers = bearer(untrusted_key, "employee-demo", REQUESTER, "requests:submit")
         assert (await client.get("/v1/identity", headers=headers)).status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_body_limit_stops_reading_chunked_oversized_requests(signing_key):
+    async def large_body():
+        yield b"x" * MAX_REQUEST_BODY_BYTES
+        yield b"x"
+        raise AssertionError("The oversized request was read beyond the configured limit.")
+
+    client, _ = client_for(signing_key)
+    async with client:
+        response = await client.post("/v1/requests", content=large_body())
+        assert response.status_code == 413
+        assert response.json() == {"detail": "The request body is too large."}
+
+
+@pytest.mark.asyncio
+async def test_validation_errors_redact_input_and_allow_escaped_unicode(signing_key):
+    headers = bearer(signing_key, "employee-demo", REQUESTER, "requests:submit")
+    marker = "sensitive-input-marker"
+    client, _ = client_for(signing_key)
+    async with client:
+        rejected = await client.post(
+            "/v1/requests", json={**REQUEST_BODY, "extra": marker}, headers=headers,
+        )
+        assert rejected.status_code == 422
+        assert marker not in rejected.text
+        accepted = await client.post(
+            "/v1/requests",
+            content=json.dumps({**REQUEST_BODY, "message": "\U0001f4bb" * 4000}, ensure_ascii=True),
+            headers={**headers, "Content-Type": "application/json"},
+        )
+        assert accepted.status_code == 200

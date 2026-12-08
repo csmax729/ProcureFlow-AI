@@ -1,5 +1,6 @@
 """Configuration for the private synthetic deployment."""
 
+from pathlib import Path
 from typing import Literal
 
 from pydantic import SecretStr
@@ -14,12 +15,16 @@ class Settings(BaseSettings):
     oidc_jwks_url: str | None = None
     oidc_token_url: str | None = None
     api_audience: str = "procureflow-api"
+    api_client_id: str = "procureflow-ui"
     mcp_audience: str = "procureflow-mcp"
     mcp_url: str = "http://127.0.0.1:8001/mcp"
     mcp_resource_url: str = "http://127.0.0.1:8001/mcp"
     mcp_allowed_hosts: str = "mcp:*,localhost:*,127.0.0.1:*"
     mcp_client_id: str = "procureflow-agent"
     mcp_client_secret: SecretStr | None = None
+    policy_embedding_model: str = "word-tfidf-v1"
+    policy_index_dir: Path | None = None
+    policy_local_files_only: bool = False
     model_provider: Literal["ollama", "openai", "llamacpp"] = "ollama"
     model_name: str | None = None
     ollama_base_url: str | None = None

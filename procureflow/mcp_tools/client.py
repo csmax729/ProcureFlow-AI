@@ -115,4 +115,6 @@ def _retryable_transport(error: BaseException) -> bool:
         return all(_retryable_transport(cause) for cause in error.exceptions)
     if isinstance(error, (httpx.TransportError, TimeoutError)):
         return True
+    if isinstance(error, httpx.HTTPStatusError):
+        return error.response.status_code in {502, 503, 504}
     return isinstance(error, McpError) and error.error.code == CONNECTION_CLOSED

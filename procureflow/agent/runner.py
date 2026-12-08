@@ -3,6 +3,7 @@
 import asyncio
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
+from functools import wraps
 from typing import Literal, TypedDict, TypeVar
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -12,6 +13,7 @@ from langgraph.types import Command, StateSnapshot, interrupt
 from langsmith import tracing_context
 from pydantic import BaseModel, ValidationError
 
+from ..observability import Telemetry
 from ..workflow import (
     APPROVED_SUPPLIERS,
     InvalidRequest,
@@ -93,21 +95,22 @@ class AgentRunner:
         tools: ReadOnlyTools | None = None,
         checkpointer: BaseCheckpointSaver | None = None,
         thread_lock: Callable[[str], AbstractAsyncContextManager[None]] | None = None,
+        telemetry: Telemetry | None = None,
     ) -> None:
         self._model = model
         self._workflow = workflow
         self._tools = tools if tools is not None else LocalEvidence(workflow)
+        self._telemetry = telemetry if telemetry is not None else Telemetry()
         self._locks = tuple(asyncio.Lock() for _ in range(64))
         self._thread_lock = thread_lock if thread_lock is not None else self._local_lock
         graph = StateGraph(AgentState)
-        graph.add_node("intake", self._intake)
-        graph.add_node("clarify", self._clarify)
-        graph.add_node("plan", self._plan)
-        graph.add_node("evidence", self._evidence)
-        graph.add_node("evaluate", self._evaluate)
-        graph.add_node("explain", self._explain)
-        graph.add_node("await_approval", self._await_approval)
-        graph.add_node("apply_decision", self._apply_decision)
+        nodes = {
+            "intake": self._intake, "clarify": self._clarify, "plan": self._plan,
+            "evidence": self._evidence, "evaluate": self._evaluate, "explain": self._explain,
+            "await_approval": self._await_approval, "apply_decision": self._apply_decision,
+        }
+        for name, handler in nodes.items():
+            graph.add_node(name, self._tracked_node(name, handler))
         graph.add_edge(START, "intake")
         graph.add_conditional_edges(
             "intake",
@@ -240,14 +243,28 @@ class AgentRunner:
 
     async def _invoke(self, data: dict | Command | None, config: dict) -> None:
         try:
-            with tracing_context(enabled=False):
-                await self._graph.ainvoke(data, config, durability="sync")
+            request_id = config["configurable"]["thread_id"].removeprefix("procureflow-agent:")
+            operation = "start" if isinstance(data, dict) else "resume"
+            with self._telemetry.workflow(request_id, operation) as outcome, tracing_context(enabled=False):
+                result = await self._graph.ainvoke(data, config, durability="sync")
+                outcome["status"] = (result.get("request") or {}).get("status")
+                outcome.update({key: result[key] for key in ("status", "failure_category", "explanation_source") if key in result})
         except (InvalidRequest, RequestNotFound, RequestConflict, UnauthorizedDecision):
             raise
         except Exception:  # noqa: BLE001
             raise AgentUnavailable(
                 "The workflow could not advance. Retry with the same request ID."
             ) from None
+
+    def _tracked_node(self, name: str, handler):
+        @wraps(handler)
+        async def observed(state: AgentState) -> dict:
+            with self._telemetry.span(name) as outcome:
+                result = await handler(state)
+                outcome.update({key: result[key] for key in ("status", "failure_category", "explanation_source") if key in result})
+                return result
+
+        return observed
 
     async def _existing_request(self, request_id: str) -> dict | None:
         try:
@@ -303,10 +320,11 @@ class AgentRunner:
 
     async def _intake(self, state: AgentState) -> dict:
         try:
-            output = await asyncio.wait_for(
-                self._model.extract(state["message"]), timeout=MODEL_TIMEOUT_SECONDS
-            )
-            intake = self._validate(Intake, output)
+            with self._telemetry.span("extract_request", "llm"):
+                output = await asyncio.wait_for(
+                    self._model.extract(state["message"]), timeout=MODEL_TIMEOUT_SECONDS
+                )
+                intake = self._validate(Intake, output)
         except Exception:  # noqa: BLE001
             return {
                 "status": "blocked",
@@ -336,9 +354,10 @@ class AgentRunner:
 
     async def _plan(self, state: AgentState) -> dict:
         try:
-            output = await asyncio.wait_for(
-                self._model.plan(dict(state["purchase"])), timeout=MODEL_TIMEOUT_SECONDS
-            )
+            with self._telemetry.span("select_checks", "llm"):
+                output = await asyncio.wait_for(
+                    self._model.plan(dict(state["purchase"])), timeout=MODEL_TIMEOUT_SECONDS
+                )
         except Exception:  # noqa: BLE001
             return {"planned_checks": [], "failure_category": "llm"}
         try:
@@ -376,9 +395,10 @@ class AgentRunner:
             "policy_search": {"query": POLICY_QUERY},
             "ontology_check": {"department": department},
         }
-        result = await asyncio.wait_for(
-            self._tools.call(tool, arguments[tool]), timeout=TOOL_TIMEOUT_SECONDS
-        )
+        with self._telemetry.span(tool, "tool"):
+            result = await asyncio.wait_for(
+                self._tools.call(tool, arguments[tool]), timeout=TOOL_TIMEOUT_SECONDS
+            )
         if tool == "supplier_lookup":
             supplier_result = SupplierEvidence.model_validate(result)
             if supplier_result.supplier != supplier or supplier_result.approved != (
@@ -446,11 +466,12 @@ class AgentRunner:
         request = state["request"]
         result = {key: request[key] for key in ("status", "reason", "policy_ids")}
         try:
-            output = await asyncio.wait_for(
-                self._model.explain(result, [dict(item) for item in evidence]),
-                timeout=MODEL_TIMEOUT_SECONDS,
-            )
-            selected = self._validate(GroundedExplanation, output).references
+            with self._telemetry.span("select_citations", "llm"):
+                output = await asyncio.wait_for(
+                    self._model.explain(result, [dict(item) for item in evidence]),
+                    timeout=MODEL_TIMEOUT_SECONDS,
+                )
+                selected = self._validate(GroundedExplanation, output).references
         except Exception:  # noqa: BLE001
             selected = None
         if selected == []:

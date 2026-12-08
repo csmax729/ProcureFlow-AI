@@ -11,6 +11,7 @@ from psycopg_pool import AsyncConnectionPool
 from starlette.applications import Starlette
 
 from .agent import AgentRunner, build_model
+from .observability import Telemetry
 from .security import MCP_SCOPES, OIDCVerifier, ServiceTokenProvider
 from .settings import Settings
 from .storage import PostgresWorkflow, lock_checkpoint_schema, lock_graph_thread
@@ -27,6 +28,7 @@ def api_factory() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        telemetry = Telemetry.configured(settings.trace_model)
         workflow = PostgresWorkflow(dsn)
         await asyncio.to_thread(workflow.open)
         try:
@@ -38,7 +40,10 @@ def api_factory() -> FastAPI:
                 saver = AsyncPostgresSaver(pool)
                 async with lock_checkpoint_schema(dsn):
                     await saver.setup()
-                app.state.verifier = OIDCVerifier(settings.oidc_issuer, settings.api_audience, settings.jwks_url)
+                app.state.verifier = OIDCVerifier(
+                    settings.oidc_issuer, settings.api_audience, settings.jwks_url,
+                    allowed_client_id=settings.api_client_id,
+                )
                 token = ServiceTokenProvider(
                     settings.token_url, settings.mcp_client_id,
                     settings.mcp_client_secret.get_secret_value(), MCP_SCOPES,
@@ -47,28 +52,34 @@ def api_factory() -> FastAPI:
                     build_model(
                         settings.model_provider, model_name=settings.model_name,
                         ollama_base_url=settings.ollama_base_url, llamacpp_base_url=settings.llamacpp_base_url,
-                        trace=settings.trace_model,
                     ),
                     workflow, tools=MCPClient(settings.mcp_url, token), checkpointer=saver,
-                    thread_lock=partial(lock_graph_thread, dsn),
+                    thread_lock=partial(lock_graph_thread, dsn), telemetry=telemetry,
                 )
                 yield
         finally:
             await asyncio.to_thread(workflow.close)
+            await asyncio.to_thread(telemetry.flush)
 
     return build_api(settings.authorization_url, settings.public_token_url, lifespan=lifespan)
 
 
 def mcp_factory() -> Starlette:
     from .evidence import KnowledgeGraph, PolicyIndex
+    from .evidence.policies import IndexConfig
     from .mcp_tools import build_mcp
 
     settings = Settings()
     workflow = PostgresWorkflow(settings.database_url.get_secret_value())
     verifier = OIDCVerifier(settings.oidc_issuer, settings.mcp_audience, settings.jwks_url)
+    policies = PolicyIndex(
+        config=IndexConfig(embedding_model=settings.policy_embedding_model),
+        persist_dir=settings.policy_index_dir,
+        local_files_only=settings.policy_local_files_only,
+    )
     server = build_mcp(
         workflow, verifier, issuer=settings.oidc_issuer, resource_url=settings.mcp_resource_url,
-        policy_retriever=PolicyIndex(), knowledge_graph=KnowledgeGraph(), allowed_client_id=settings.mcp_client_id,
+        policy_retriever=policies, knowledge_graph=KnowledgeGraph(), allowed_client_id=settings.mcp_client_id,
         allowed_hosts=tuple(host.strip() for host in settings.mcp_allowed_hosts.split(",") if host.strip()),
     )
     app = server.streamable_http_app()

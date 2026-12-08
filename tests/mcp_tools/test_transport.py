@@ -86,10 +86,12 @@ class CountingTransport(httpx.AsyncBaseTransport):
         delegate: httpx.AsyncBaseTransport,
         *,
         fail_count: int = 0,
+        failure_status: int | None = None,
         slow: bool = False,
     ):
         self.delegate = delegate
         self.fail_count = fail_count
+        self.failure_status = failure_status
         self.slow = slow
         self.initializations = 0
 
@@ -102,6 +104,8 @@ class CountingTransport(httpx.AsyncBaseTransport):
             if self.slow:
                 await asyncio.sleep(10)
             if self.initializations <= self.fail_count:
+                if self.failure_status is not None:
+                    return httpx.Response(self.failure_status, request=request)
                 raise httpx.ConnectError("internal transport detail", request=request)
         return await self.delegate.handle_async_request(request)
 
@@ -251,6 +255,17 @@ class MCPTransportTests(unittest.IsolatedAsyncioTestCase):
                 "supplier_lookup", {"supplier": "dell"}
             )
         self.assertEqual(slow.initializations, 2)
+
+    async def test_retries_temporary_server_overload_and_stops_after_exhaustion(self):
+        overloaded = CountingTransport(self.transport, fail_count=1, failure_status=503)
+        result = await self.client(transport=overloaded).call("supplier_lookup", {"supplier": "dell"})
+        self.assertTrue(result["approved"])
+        self.assertEqual(overloaded.initializations, 2)
+
+        unavailable = CountingTransport(self.transport, fail_count=3, failure_status=503)
+        with self.assertRaisesRegex(MCPCallError, "deadline"):
+            await self.client(transport=unavailable).call("supplier_lookup", {"supplier": "dell"})
+        self.assertEqual(unavailable.initializations, 2)
 
     async def test_unknown_tool_stops_before_credentials_or_transport(self):
         credential_calls = []

@@ -97,6 +97,8 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       PROCUREFLOW_TRACE_MODEL: ${PROCUREFLOW_TRACE_MODEL:-false}
       LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-procureflow-ai}
+      PROCUREFLOW_TRACE_CORRELATION_KEY: ${PROCUREFLOW_TRACE_CORRELATION_KEY:-}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -116,6 +118,8 @@ services:
   frontend:
     <<: *app
     command:
+      - python
+      - -m
       - streamlit
       - run
       - procureflow/frontend.py
