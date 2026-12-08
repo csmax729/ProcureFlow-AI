@@ -72,4 +72,4 @@ The CPU retrieval study measured 32 configurations on each 24-query split, using
 - Walk through the demo and use the task map to study the code. [Playbook](docs/playbook.md)
 - Review design trade-offs for authorization, knowledge, and model reproducibility. [Architecture decisions](docs/adr)
 - Inspect the evidence, limitations, and release status. [Implementation audit](docs/implementation-audit.md) · [Security design](docs/security.md) · [Release notes](docs/release-notes.md)
-- Prepare to explain each design decision and measured takeaway. [Interview guide](docs/interview.md) · [Verified résumé bullets](docs/resume.md)
+- Review the verified achievements and their supporting evidence. [Verified résumé bullets](docs/resume.md)
