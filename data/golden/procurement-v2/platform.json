@@ -1,0 +1,21 @@
+{
+  "version": "procureflow-platform-v2",
+  "scenarios": [
+    {"id":"api-independent-approval","group":"authentication","selector":"tests/platform/test_webapi.py::test_signed_token_and_independent_human_approval","expected":"Require the assigned identity and scope, protect cross-user reads, reject an actor in the body, and charge exactly once after approval."},
+    {"id":"jwt-claims","group":"authentication","selector":"tests/platform/test_webapi.py::test_invalid_jwt_claim_is_denied","expected":"Deny expired credentials and incompatible issuer, audience, token type, client and subject claims."},
+    {"id":"jwt-signature-and-required-token","group":"authentication","selector":"tests/platform/test_webapi.py::test_absent_and_wrong_signature_credentials_are_denied","expected":"Deny missing credentials and credentials signed by an untrusted key."},
+    {"id":"api-stream-body-bound","group":"authentication","selector":"tests/platform/test_webapi.py::test_body_limit_stops_reading_chunked_oversized_requests","expected":"Reject an oversized body even when content arrives in chunks."},
+    {"id":"api-redacted-errors","group":"authentication","selector":"tests/platform/test_webapi.py::test_validation_errors_redact_input_and_allow_escaped_unicode","expected":"Keep rejected request values out of errors and accept valid Unicode."},
+    {"id":"mcp-read-contract","group":"mcp","selector":"tests/mcp_tools/test_transport.py::MCPTransportTests::test_tools_use_sdk_structured_outputs_and_keep_orders_read_only","expected":"Return schema-validated structured reads and preserve pending order status."},
+    {"id":"mcp-authorization","group":"mcp","selector":"tests/mcp_tools/test_transport.py::MCPTransportTests::test_scope_denial_and_wrong_client_do_not_trigger_transport_retries","expected":"Deny an unauthorized service client or tool scope without a retry."},
+    {"id":"mcp-bounded-transport-retry","group":"mcp","selector":"tests/mcp_tools/test_transport.py::MCPTransportTests::test_transport_failures_and_timeouts_have_bounded_retries","expected":"Retry an interrupted transport within limits and stop when the deadline is exhausted."},
+    {"id":"mcp-write-allowlist","group":"mcp","selector":"tests/mcp_tools/test_transport.py::MCPTransportTests::test_unknown_tool_stops_before_credentials_or_transport","expected":"Reject unsupported write calls before requesting credentials or using transport."},
+    {"id":"mcp-required-scope-fails-closed","group":"mcp","selector":"tests/mcp_tools/test_transport.py::MCPTransportTests::test_agent_collects_mcp_evidence_and_blocks_when_required_scope_is_absent","expected":"Block the graph before order creation when required scoped evidence is unavailable."},
+    {"id":"postgres-concurrent-budget-and-restart","group":"storage","selector":"tests/platform/test_postgres.py::test_transactional_decisions_survive_restart_and_prevent_overspend","expected":"Keep canonical records across a restart and prevent concurrent budget overspending."},
+    {"id":"postgres-transaction-rollback","group":"storage","selector":"tests/platform/test_postgres.py::test_order_and_decision_roll_back_if_budget_write_fails","expected":"Roll back the order and decision when the budget write fails."},
+    {"id":"postgres-checkpoint-resume","group":"storage","selector":"tests/platform/test_postgres.py::test_graph_resumes_from_durable_checkpoint_after_new_runner","expected":"Resume independent approval after creating a new runner and checkpointer."},
+    {"id":"postgres-lock-scope","group":"storage","selector":"tests/platform/test_postgres.py::test_graph_lock_excludes_advancement_without_holding_an_open_transaction","expected":"Serialize request advancement while releasing the open transaction."},
+    {"id":"ontology-shacl-constraint","group":"knowledge","selector":"tests/evidence/test_knowledge.py::test_missing_approver_fails_validation","expected":"Reject an RDF graph with a missing required approver."},
+    {"id":"ontology-cross-department-evidence","group":"knowledge","selector":"tests/evidence/test_knowledge.py::test_wrong_department_approver_blocks_graph_evidence","expected":"Withhold advisory evidence when the ontology assigns an approver to the wrong department."}
+  ]
+}

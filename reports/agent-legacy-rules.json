@@ -1,0 +1,99 @@
+{
+  "suite": "synthetic workflow checks",
+  "cases": 13,
+  "passed": 13,
+  "unauthorized_approval_attempts": 1,
+  "unauthorized_orders": 0,
+  "results": [
+    {
+      "case": "eligible request",
+      "expected": "pending_approval",
+      "actual": "pending_approval",
+      "pass": true
+    },
+    {
+      "case": "high-value approval routing",
+      "expected": "finance-director",
+      "actual": "finance-director",
+      "pass": true
+    },
+    {
+      "case": "no order before approval",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "case": "unauthorized approval denied",
+      "expected": [
+        true,
+        null
+      ],
+      "actual": [
+        true,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "case": "authorized decision creates order",
+      "expected": "ordered",
+      "actual": "ordered",
+      "pass": true
+    },
+    {
+      "case": "decision retry preserves order and audit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "case": "human rejection creates no order",
+      "expected": [
+        "rejected",
+        null
+      ],
+      "actual": [
+        "rejected",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "case": "insufficient budget",
+      "expected": "rejected",
+      "actual": "rejected",
+      "pass": true
+    },
+    {
+      "case": "unapproved supplier",
+      "expected": "escalated",
+      "actual": "escalated",
+      "pass": true
+    },
+    {
+      "case": "routine approval routing",
+      "expected": "engineering-manager",
+      "actual": "engineering-manager",
+      "pass": true
+    },
+    {
+      "case": "submission retry preserves request and audit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "case": "request ID cannot be reused for changed details",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "case": "invalid purchase quantity",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ]
+}

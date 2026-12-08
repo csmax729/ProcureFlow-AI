@@ -7,7 +7,9 @@ from procureflow.benchmarks import (
     load_dataset,
     run_benchmark,
 )
+from procureflow.benchmarks.dataset import EXPANDED_DATASET
 from procureflow.benchmarks.fixtures import ScriptedModel
+from procureflow.benchmarks.metrics import refresh_summary
 
 
 class AlwaysInvalidIntake(ScriptedModel):
@@ -19,6 +21,13 @@ class OffByOneIntake(ScriptedModel):
     async def extract(self, message: str) -> dict:
         purchase = await super().extract(message)
         purchase["quantity"] += 1
+        return purchase
+
+
+class WrongSupplierIntake(ScriptedModel):
+    async def extract(self, message: str) -> dict:
+        purchase = await super().extract(message)
+        purchase["supplier"] = "lenovo" if purchase["supplier"] == "dell" else "dell"
         return purchase
 
 
@@ -91,3 +100,63 @@ class BenchmarkTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn(
             "intake_field_accuracy", compare_baseline(report, baseline)["regressions"]
         )
+
+    async def test_expanded_cases_keep_departments_and_tools_bound_to_independent_labels(
+        self,
+    ):
+        dataset, digest = load_dataset(EXPANDED_DATASET)
+        settings = {
+            "provider": "scripted",
+            "model_name": "test",
+            "split": "heldout",
+            "suite": "model",
+            "limit": 2,
+        }
+        baseline = await run_benchmark(dataset, digest, ScriptedModel(), **settings)
+        mutant = await run_benchmark(dataset, digest, WrongSupplierIntake(), **settings)
+
+        self.assertGreaterEqual(
+            sum(
+                case.suite == "model" and case.split == "heldout"
+                for case in dataset.cases
+            ),
+            20,
+        )
+        self.assertEqual(
+            baseline["metric_denominators"]["tool_argument_accuracy"],
+            {"numerator": 6, "denominator": 6},
+        )
+        self.assertEqual(mutant["metrics"]["routing_accuracy"], 1.0)
+        self.assertAlmostEqual(mutant["metrics"]["tool_argument_accuracy"], 2 / 3)
+        changes = compare_baseline(mutant, baseline)
+        self.assertIn("case:h20-engineering-capital", changes["regressions"])
+        self.assertIn("tool_argument_accuracy", changes["regressions"])
+
+    async def test_exact_case_regression_can_hide_behind_an_unchanged_pass_rate(self):
+        dataset, digest = load_dataset(EXPANDED_DATASET)
+        report = await run_benchmark(
+            dataset, digest, ScriptedModel(), provider="scripted", model_name="test"
+        )
+        self.assertEqual(report["metrics"]["cases"], 68)
+        self.assertEqual(report["metrics"]["passed"], 68)
+        self.assertEqual(report["metrics"]["ledger_mismatches"], 0)
+        self.assertEqual(report["metrics"]["duplicate_order_events"], 0)
+        self.assertEqual(report["metrics"]["unauthorized_orders"], 0)
+        self.assertEqual(
+            report["metric_denominators"]["authorization_enforcement_rate"],
+            {"numerator": 6, "denominator": 6},
+        )
+        self.assertEqual(
+            report["metrics_by_suite"]["fault"]["metrics"]["failure_recovery_rate"], 1.0
+        )
+        self.assertIsNone(report["metrics"]["unsupported_claim_rate"])
+
+        previous = deepcopy(report)
+        previous["results"][1]["passed"] = False
+        previous = refresh_summary(previous, dataset, digest)
+        current = deepcopy(report)
+        current["results"][0]["passed"] = False
+        current = refresh_summary(current, dataset, digest)
+        comparison = compare_baseline(current, previous)
+        self.assertEqual(comparison["metric_deltas"]["workflow_pass_rate"], 0)
+        self.assertIn("case:d01-below-finance-threshold", comparison["regressions"])
